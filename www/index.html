@@ -76,7 +76,7 @@
     #dashboard-view {
       overflow-y: auto !important;
       -webkit-overflow-scrolling: touch;
-      background: #f8fafc;
+      background: #f4f5f8;
       padding-bottom: calc(var(--safe-area-bottom, 24px) + 84px) !important;
     }
     body.dark-mode #dashboard-view {
@@ -86,7 +86,7 @@
     #entry-view {
       overflow-y: auto !important;
       -webkit-overflow-scrolling: touch;
-      background: #f8fafc;
+      background: #f4f5f8;
       padding-bottom: calc(var(--safe-area-bottom, 24px) + 84px) !important;
     }
     body.dark-mode #builder-view,
@@ -133,117 +133,18 @@
       border-top: 1px solid #1e293b !important;
       flex-shrink: 0 !important;
     }
-    :root {
-      --spring: cubic-bezier(0.34, 1.56, 0.64, 1);
-      --bg-simple: linear-gradient(160deg, #160a2e 0%, #2b1354 100%);
-      --squircle-grad: linear-gradient(155deg, #6366f1 0%, #4338ca 44%, #2e2578 100%);
-      --title-grad: linear-gradient(180deg, #ffffff 18%, #f5d0fe 75%, #fdba74 100%);
-      --pro-grad: linear-gradient(135deg, #f472b6 0%, #fb923c 100%);
-      --accent-1: #f472b6;
-      --accent-2: #fb923c;
-      --tool-tint: #e9d5ff;
-      --ring-color: rgba(244, 114, 182, 0.42);
-    }
-    .splash-stage { position: fixed; inset: 0; width: 100%; height: 100%; overflow: hidden; background: var(--bg-simple); display: flex; flex-direction: column; align-items: center; justify-content: center; transition: opacity 0.65s ease; color: #ffffff; }
-    .bg-tools-layer { position: absolute; inset: 0; overflow: hidden; pointer-events: none; z-index: 1; }
-    .bg-tool-item { position: absolute; color: var(--tool-tint); opacity: var(--op, 0.14); display: flex; flex-direction: column; align-items: center; gap: 3px; padding: 7px; border-radius: 14px; background: rgba(255, 255, 255, 0.03); border: 1px solid rgba(255, 255, 255, 0.07); will-change: transform; animation: toolDrift var(--dur, 11s) ease-in-out var(--del, 0s) infinite alternate; }
-    .bg-tool-item svg { width: var(--sz, 32px); height: var(--sz, 32px); display: block; }
-    .bg-tool-lbl { font-size: 8px; font-weight: 800; letter-spacing: 0.45px; text-transform: uppercase; opacity: 0.85; white-space: nowrap; }
-    @keyframes toolDrift { 0% { transform: translate3d(0px, 0px, 0) rotate(var(--r0, -14deg)) scale(0.94); } 33% { transform: translate3d(var(--dx1, 32px), var(--dy1, -36px), 0) rotate(var(--r1, 14deg)) scale(1.06); } 66% { transform: translate3d(var(--dx2, -26px), var(--dy2, 28px), 0) rotate(var(--r2, -18deg)) scale(0.96); } 100% { transform: translate3d(var(--dx3, 22px), var(--dy3, -20px), 0) rotate(var(--r3, 18deg)) scale(1.04); } }
-    .hero-center { position: relative; z-index: 10; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 0 24px 48px; transition: opacity 0.65s ease, transform 0.65s ease; }
-    .splash-stage.done .hero-center { opacity: 0; transform: scale(1.05); }
-    .scene-3d { position: relative; width: 240px; height: 240px; perspective: 1150px; display: flex; align-items: center; justify-content: center; margin-bottom: 22px; }
-    .pulse-ring { position: absolute; width: 204px; height: 204px; border-radius: 52px; border: 2.5px solid var(--ring-color); opacity: 0; pointer-events: none; }
-    .logo-shadow { position: absolute; bottom: -14px; width: 166px; height: 26px; border-radius: 50%; background: radial-gradient(ellipse at center, rgba(6, 2, 18, 0.72) 0%, transparent 72%); filter: blur(6px); opacity: 0; }
-    .logo-squircle { position: relative; width: 204px; height: 204px; border-radius: 48px; background: var(--squircle-grad); box-shadow: 0 26px 56px rgba(6, 2, 18, 0.68), 0 0 0 2px rgba(255, 255, 255, 0.22), inset 0 8px 18px rgba(255, 255, 255, 0.38), inset 0 -14px 24px rgba(18, 8, 56, 0.72); display: flex; align-items: center; justify-content: center; transform-style: preserve-3d; opacity: 0; }
-    .squircle-glaze { position: absolute; inset: 0; border-radius: 48px; overflow: hidden; pointer-events: none; }
-    .squircle-glaze::after { content: ''; position: absolute; top: -40%; left: -135%; width: 72%; height: 190%; background: linear-gradient(110deg, transparent 0%, rgba(255, 255, 255, 0.45) 50%, transparent 100%); transform: rotate(18deg); }
-    .iso-rig { position: relative; width: 120px; height: 120px; transform-style: preserve-3d; transform: rotateX(58deg) rotateZ(-45deg); }
-    .slab { position: absolute; inset: 0; border-radius: 19px; transform-style: preserve-3d; opacity: 0; }
-    .slab-amber { background: linear-gradient(135deg, #fcd34d 0%, #f59e0b 100%); box-shadow: -2px 2px 0 #d97706, -4px 4px 0 #d97706, -6px 6px 0 #b45309, -8px 8px 0 #b45309, -14px 18px 26px rgba(4, 12, 40, 0.60), inset 2px 2px 6px rgba(255, 255, 255, 0.55); }
-    .slab-cyan { background: linear-gradient(135deg, #7dd3fc 0%, #22d3ee 100%); box-shadow: -2px 2px 0 #06b6d4, -4px 4px 0 #06b6d4, -6px 6px 0 #0e7490, -8px 8px 0 #0e7490, -12px 15px 22px rgba(4, 12, 40, 0.40), inset 2px 2px 6px rgba(255, 255, 255, 0.65); }
-    .slab-white { background: linear-gradient(135deg, #ffffff 0%, #e2e8f0 100%); box-shadow: -2px 2px 0 #cbd5e1, -4px 4px 0 #cbd5e1, -6px 6px 0 #94a3b8, -7px 7px 0 #94a3b8, -10px 14px 20px rgba(4, 12, 40, 0.34), inset 2px 2px 8px rgba(255, 255, 255, 0.95); }
-    .ui-el { position: absolute; transform-style: preserve-3d; z-index: 10; opacity: 0; }
-    .el-navy-bar { top: 12px; left: 12px; right: 12px; height: 20px; border-radius: 7px; background: linear-gradient(135deg, #1e3a5f 0%, #0f172a 100%); box-shadow: -2px 2px 0 #020617, -4px 4px 0 #020617, -6px 7px 10px rgba(15, 23, 42, 0.45); }
-    .el-blue-card { top: 40px; left: 12px; width: 48px; height: 65px; border-radius: 10px; background: linear-gradient(135deg, #3b82f6 0%, #1d4ed8 100%); box-shadow: -2px 2px 0 #1e40af, -4px 4px 0 #1e3a8a, -6px 7px 10px rgba(29, 78, 216, 0.45); padding: 11px 7px; display: flex; flex-direction: column; gap: 8px; }
-    .card-line { height: 5.5px; border-radius: 999px; background: #ffffff; transform-origin: left center; transform: scaleX(0); opacity: 0; }
-    .card-line.l1 { width: 100%; }
-    .card-line.l2 { width: 72%; }
-    .el-sky-tile { top: 40px; right: 12px; width: 40px; height: 39px; border-radius: 10px; background: linear-gradient(135deg, #7dd3fc 0%, #38bdf8 100%); box-shadow: -2px 2px 0 #0284c7, -4px 4px 0 #0369a1, -6px 7px 10px rgba(14, 165, 233, 0.42); }
-    .el-coral-pill { bottom: 13px; right: 12px; width: 40px; height: 18px; border-radius: 999px; background: linear-gradient(135deg, #fb923c 0%, #ea580c 100%); box-shadow: -2px 2px 0 #c2410c, -3px 3px 0 #9a3412, -5px 6px 9px rgba(234, 88, 12, 0.45); }
-    .sparkles { position: absolute; inset: -30px; pointer-events: none; }
-    .spark { position: absolute; width: 11px; height: 11px; border-radius: 50%; opacity: 0; }
-    .spark.star { border-radius: 3px; transform: rotate(45deg); }
-    .brand-title-wrap { position: relative; display: flex; flex-direction: column; align-items: center; gap: 8px; }
-    .brand-row { display: inline-flex; align-items: center; justify-content: center; gap: 10px; flex-wrap: wrap; min-height: 50px; }
-    .brand-title { font-size: clamp(32px, 8vw, 44px); font-weight: 900; letter-spacing: -0.6px; line-height: 1.15; background: var(--title-grad); -webkit-background-clip: text; -webkit-text-fill-color: transparent; filter: drop-shadow(0 10px 24px rgba(6, 2, 18, 0.6)); display: inline-flex; align-items: center; gap: 2px; }
-    .pro-badge { font-size: 13px; font-weight: 900; letter-spacing: 1px; text-transform: uppercase; color: #160a2e; background: var(--pro-grad); padding: 5px 11px; border-radius: 10px; box-shadow: 0 8px 20px rgba(244, 114, 182, 0.42), inset 0 1px 2px rgba(255, 255, 255, 0.7); opacity: 0; transform: scale(0.2) rotate(-18deg); }
-    .brand-cursor { display: none; width: 3.5px; height: 36px; border-radius: 99px; background: var(--accent-2); box-shadow: 0 0 12px var(--accent-2); margin-left: 3px; animation: blinkCur 0.55s step-end infinite; }
-    .brand-cursor.active { display: inline-block; }
-    @keyframes blinkCur { 50% { opacity: 0; } }
-    .auto-underline { width: 245px; height: 12px; overflow: visible; }
-    .auto-underline path { fill: none; stroke: url(#uGrad); stroke-width: 4; stroke-linecap: round; stroke-dasharray: 260; stroke-dashoffset: 260; }
-    .brand-tagline { display: inline-flex; align-items: center; gap: 10px; margin-top: 2px; font-size: clamp(12px, 3.2vw, 14px); font-weight: 600; letter-spacing: 1.6px; text-transform: uppercase; color: rgba(243, 232, 255, 0.84); opacity: 0; transform: translateY(10px); transition: opacity 0.65s ease, transform 0.65s var(--spring); }
-    .brand-tagline.show { opacity: 1; transform: translateY(0); }
-    .tag-line-rule { width: 22px; height: 1.5px; border-radius: 99px; background: linear-gradient(90deg, transparent, var(--accent-2)); }
-    .tag-line-rule.right { background: linear-gradient(90deg, var(--accent-1), transparent); }
-    .splash-footer { position: fixed; bottom: 24px; left: 0; right: 0; z-index: 20; text-align: center; pointer-events: none; opacity: 0; transform: translateY(10px); transition: opacity 0.6s ease, transform 0.6s ease; }
-    .splash-footer.show { opacity: 1; transform: translateY(0); }
-    .splash-stage.done .splash-footer { opacity: 0; }
-    .footer-text { font-size: 13.5px; font-weight: 600; letter-spacing: 0.45px; color: rgba(226, 232, 240, 0.80); }
-    .footer-text span { color: var(--accent-2); font-weight: 800; }
-    .anim-first .logo-squircle { animation: squirclePop 0.85s var(--spring) 0.1s forwards, squircleFloat 2.6s ease-in-out 4.3s infinite; }
-    .anim-first .logo-shadow   { animation: shadowIn 0.8s ease-out 0.2s forwards, shadowPulse 2.6s ease-in-out 4.3s infinite; }
-    .anim-first .squircle-glaze::after { animation: glazeSweep 2.6s ease-in-out 3.85s infinite; }
-    .anim-first .pulse-ring.r1 { animation: ringExpand 1.4s ease-out 3.85s forwards; }
-    .anim-first .pulse-ring.r2 { animation: ringExpand 1.6s ease-out 4.15s forwards; }
-    .anim-first .slab-amber    { animation: swirlAmber 0.9s var(--spring) 0.68s forwards; }
-    .anim-first .slab-cyan     { animation: swirlCyan 0.9s var(--spring) 1.32s forwards; }
-    .anim-first .slab-white    { animation: swirlWhite 0.95s var(--spring) 1.95s forwards; }
-    .anim-first .el-navy-bar   { animation: uiFlipBar 0.66s var(--spring) 2.70s forwards; }
-    .anim-first .el-blue-card  { animation: uiBounceCard 0.68s var(--spring) 3.00s forwards; }
-    .anim-first .card-line.l1  { animation: lineDraw 0.36s var(--spring) 3.40s forwards; }
-    .anim-first .card-line.l2  { animation: lineDraw 0.36s var(--spring) 3.60s forwards; }
-    .anim-first .el-sky-tile   { animation: uiSpinHop 0.68s var(--spring) 3.32s forwards, liveTileBob 2.4s ease-in-out 4.5s infinite; }
-    .anim-first .el-coral-pill { animation: uiCoralPop 0.65s var(--spring) 3.72s forwards, livePillPulse 2.1s ease-in-out 4.6s infinite; }
-    .anim-first .spark         { animation: sparkBurst 0.95s cubic-bezier(0.16, 1, 0.3, 1) 3.95s forwards; }
-    .anim-first .pro-badge     { animation: proPop 0.65s var(--spring) 4.80s forwards; }
-    .anim-first .auto-underline path { animation: drawStroke 0.95s cubic-bezier(0.22, 1, 0.36, 1) 4.65s forwards; }
-    .anim-quick .logo-squircle { animation: squirclePop 0.5s var(--spring) 0.05s forwards, squircleFloat 2.1s ease-in-out 1.6s infinite; }
-    .anim-quick .logo-shadow   { animation: shadowIn 0.45s ease-out 0.1s forwards; }
-    .anim-quick .squircle-glaze::after { animation: glazeSweep 1.2s ease-in-out 1.35s forwards; }
-    .anim-quick .pulse-ring.r1 { animation: ringExpand 1.0s ease-out 1.35s forwards; }
-    .anim-quick .slab-amber    { animation: swirlAmber 0.48s var(--spring) 0.25s forwards; }
-    .anim-quick .slab-cyan     { animation: swirlCyan 0.48s var(--spring) 0.46s forwards; }
-    .anim-quick .slab-white    { animation: swirlWhite 0.52s var(--spring) 0.68s forwards; }
-    .anim-quick .el-navy-bar   { animation: uiFlipBar 0.36s var(--spring) 0.94s forwards; }
-    .anim-quick .el-blue-card  { animation: uiBounceCard 0.38s var(--spring) 1.04s forwards; }
-    .anim-quick .card-line.l1  { animation: lineDraw 0.24s var(--spring) 1.20s forwards; }
-    .anim-quick .card-line.l2  { animation: lineDraw 0.24s var(--spring) 1.30s forwards; }
-    .anim-quick .el-sky-tile   { animation: uiSpinHop 0.36s var(--spring) 1.14s forwards; }
-    .anim-quick .el-coral-pill { animation: uiCoralPop 0.35s var(--spring) 1.26s forwards; }
-    .anim-quick .spark         { animation: sparkBurst 0.65s cubic-bezier(0.16, 1, 0.3, 1) 1.38s forwards; }
-    .anim-quick .pro-badge     { animation: proPop 0.45s var(--spring) 1.95s forwards; }
-    .anim-quick .auto-underline path { animation: drawStroke 0.65s cubic-bezier(0.22, 1, 0.36, 1) 1.78s forwards; }
-    @keyframes squirclePop { 0% { opacity: 0; transform: scale(0.22) rotate(-18deg) translateY(60px); } 55% { opacity: 1; transform: scale(1.10, 0.92) rotate(5deg) translateY(-10px); } 78% { opacity: 1; transform: scale(0.95, 1.05) rotate(-2deg) translateY(3px); } 100% { opacity: 1; transform: scale(1) rotate(0deg) translateY(0); } }
-    @keyframes squircleFloat { 0%, 100% { transform: translateY(0px) rotateX(0deg) rotateY(0deg); } 50% { transform: translateY(-10px) rotateX(5deg) rotateY(-5deg); } }
-    @keyframes ringExpand { 0% { opacity: 0.85; transform: scale(0.92); } 100% { opacity: 0; transform: scale(1.55); } }
-    @keyframes shadowIn { 0% { opacity: 0; transform: scale(0.3); } 100% { opacity: 0.95; transform: scale(1); } }
-    @keyframes shadowPulse { 0%, 100% { transform: scale(1); opacity: 0.92; } 50% { transform: scale(0.84); opacity: 0.55; } }
-    @keyframes glazeSweep { 0% { left: -135%; } 35%, 100% { left: 165%; } }
-    @keyframes swirlAmber { 0% { opacity: 0; transform: translate3d(-90px, 50px, 70px) rotateZ(-65deg) scale(0.3); } 55% { opacity: 1; transform: translate3d(8px, -6px, -20px) rotateZ(12deg) scale(1.1); } 100% { opacity: 1; transform: translate3d(0, 0, -14px) rotateZ(0deg) scale(1); } }
-    @keyframes swirlCyan { 0% { opacity: 0; transform: translate3d(95px, -45px, 95px) rotateZ(65deg) scale(0.3); } 55% { opacity: 1; transform: translate3d(-6px, 6px, 12px) rotateZ(-10deg) scale(1.1); } 100% { opacity: 1; transform: translate3d(0, 0, 4px) rotateZ(0deg) scale(1); } }
-    @keyframes swirlWhite { 0% { opacity: 0; transform: translate3d(0, -90px, 130px) rotateZ(-45deg) scale(0.3); } 55% { opacity: 1; transform: translate3d(0, 8px, 28px) rotateZ(10deg) scale(1.08); } 100% { opacity: 1; transform: translate3d(0, 0, 22px) rotateZ(0deg) scale(1); } }
-    @keyframes uiFlipBar { 0% { opacity: 0; transform: translateZ(75px) rotateX(-95deg) scale(0.6); } 65% { opacity: 1; transform: translateZ(10px) rotateX(14deg) scale(1.06); } 100% { opacity: 1; transform: translateZ(14px) rotateX(0deg) scale(1); } }
-    @keyframes uiBounceCard { 0% { opacity: 0; transform: translateZ(80px) rotateZ(-22deg) scale(0.35); } 65% { opacity: 1; transform: translateZ(8px) rotateZ(6deg) scale(1.1); } 100% { opacity: 1; transform: translateZ(14px) rotateZ(0deg) scale(1); } }
-    @keyframes lineDraw { 0% { opacity: 0; transform: scaleX(0); } 70% { opacity: 1; transform: scaleX(1.14); } 100% { opacity: 1; transform: scaleX(1); } }
-    @keyframes uiSpinHop { 0% { opacity: 0; transform: translateZ(85px) rotateZ(180deg) scale(0.25); } 65% { opacity: 1; transform: translateZ(8px) rotateZ(-12deg) scale(1.14); } 100% { opacity: 1; transform: translateZ(14px) rotateZ(0deg) scale(1); } }
-    @keyframes uiCoralPop { 0% { opacity: 0; transform: translateZ(95px) scale(0.2); } 60% { opacity: 1; transform: translateZ(8px) scale(1.24, 0.80); } 100% { opacity: 1; transform: translateZ(14px) scale(1); } }
-    @keyframes liveTileBob { 0%, 100% { transform: translateZ(14px) scale(1); } 50% { transform: translateZ(20px) scale(1.05); } }
-    @keyframes livePillPulse { 0%, 100% { transform: translateZ(14px) scale(1); } 50% { transform: translateZ(21px) scale(1.08); } }
-    @keyframes proPop { 0% { opacity: 0; transform: scale(0.2) rotate(-22deg) translateY(16px); } 65% { opacity: 1; transform: scale(1.18) rotate(6deg) translateY(-3px); } 100% { opacity: 1; transform: scale(1) rotate(0deg) translateY(0); } }
-    @keyframes sparkBurst { 0% { opacity: 0; transform: translate(0, 0) scale(0.2) rotate(0deg); } 25% { opacity: 1; transform: translate(var(--tx), var(--ty)) scale(1.3) rotate(90deg); } 100% { opacity: 0; transform: translate(calc(var(--tx) * 1.55), calc(var(--ty) * 1.55)) scale(0.1) rotate(220deg); } }
-    @keyframes drawStroke { 0% { stroke-dashoffset: 260; opacity: 0.2; } 100% { stroke-dashoffset: 0; opacity: 1; } }
+    .lucide { stroke-width: 1.75 !important; }
+    button, a, input, select { transition: background-color 180ms ease-out, border-color 180ms ease-out, color 180ms ease-out, opacity 180ms ease-out, transform 180ms ease-out; }
+    .splash-stage { position: fixed; inset: 0; width: 100%; height: 100%; overflow: hidden; background: #f4f5f8; display: flex; flex-direction: column; align-items: center; justify-content: center; transition: opacity 220ms ease-out; color: #111827; padding: 24px; }
+    .hero-center { position: relative; z-index: 10; width: 100%; max-width: 360px; background: #ffffff; border: 1px solid #e2e8f0; border-radius: 16px; padding: 24px 16px; display: flex; flex-direction: column; align-items: center; text-align: center; transition: opacity 220ms ease-out, transform 220ms ease-out; }
+    .splash-stage.done .hero-center { opacity: 0; transform: translateY(-4px); }
+    .splash-logo-img { width: 72px; height: 72px; border-radius: 12px; object-fit: cover; border: 1px solid #e2e8f0; margin-bottom: 16px; }
+    .brand-title { font-size: 24px; font-weight: 800; letter-spacing: -0.4px; line-height: 1.2; color: #111827; }
+    .brand-tagline { margin-top: 4px; font-size: 13px; font-weight: 500; color: #64748b; }
+    .splash-progress-track { width: 100%; height: 4px; background: #e2e8f0; border-radius: 4px; overflow: hidden; margin-top: 20px; }
+    .splash-progress-fill { height: 100%; width: 0%; background: #111827; border-radius: 4px; transition: width 220ms ease-out; }
+    .splash-footer { position: fixed; bottom: 24px; left: 0; right: 0; text-align: center; pointer-events: none; }
+    .footer-text { font-size: 12px; font-weight: 600; color: #64748b; }
     .h-scroll::-webkit-scrollbar { height: 5px; width: 5px; }
     .h-scroll::-webkit-scrollbar-track { background: transparent; }
     .h-scroll::-webkit-scrollbar-thumb { background: #475569; border-radius: 999px; }
@@ -540,73 +441,20 @@
 <body>
   <div id="app" class="app-shell wide-mode" data-platform="mobile">
 
-    <!-- ==================== 1. SPLASH SCREEN (3D MAGNETIC ORBIT SWIRL) ==================== -->
-    <div id="splash-screen" class="fixed inset-0 z-50 transition-opacity duration-700 select-none overflow-hidden" data-dismissed="0">
+    <!-- ==================== 1. SPLASH SCREEN (NEUTRAL MINIMAL UI) ==================== -->
+    <div id="splash-screen" class="fixed inset-0 z-50 select-none overflow-hidden" data-dismissed="0">
       <main id="splash-stage" class="splash-stage">
-        <div id="bg-tools-layer" class="bg-tools-layer" aria-hidden="true"></div>
-
         <div class="hero-center">
-          <div class="scene-3d">
-            <div class="pulse-ring r1"></div>
-            <div class="pulse-ring r2"></div>
-            <div class="logo-shadow"></div>
-
-            <div class="sparkles" aria-hidden="true">
-              <div class="spark star" style="top:14%; left:12%; background:#fbbf24; --tx:-38px; --ty:-34px;"></div>
-              <div class="spark"      style="top:10%; right:14%; background:#f472b6; --tx:36px; --ty:-36px;"></div>
-              <div class="spark star" style="bottom:18%; left:8%; background:#fb923c; --tx:-40px; --ty:30px;"></div>
-              <div class="spark"      style="bottom:14%; right:10%; background:#ffffff; --tx:40px; --ty:32px;"></div>
-              <div class="spark star" style="top:48%; left:0%; background:#67e8f9; --tx:-46px; --ty:-4px;"></div>
-              <div class="spark"      style="top:46%; right:0%; background:#fcd34d; --tx:46px; --ty:4px;"></div>
-            </div>
-
-            <div class="logo-squircle">
-              <div class="squircle-glaze"></div>
-              <div class="iso-rig">
-                <div class="slab slab-amber"></div>
-                <div class="slab slab-cyan"></div>
-                <div class="slab slab-white">
-                  <div class="ui-el el-navy-bar"></div>
-                  <div class="ui-el el-blue-card">
-                    <div class="card-line l1"></div>
-                    <div class="card-line l2"></div>
-                  </div>
-                  <div class="ui-el el-sky-tile"></div>
-                  <div class="ui-el el-coral-pill"></div>
-                </div>
-              </div>
-            </div>
+          <img src="assets/report-studio-pro-logo.png" alt="Report Studio Pro" class="splash-logo-img" />
+          <h1 class="brand-title">Report Studio Pro</h1>
+          <p class="brand-tagline">Design Smart Forms · Craft Pro Reports</p>
+          <div class="splash-progress-track">
+            <div id="splash-progress-fill" class="splash-progress-fill"></div>
           </div>
-
-          <div class="brand-title-wrap">
-            <div class="brand-row">
-              <h1 class="brand-title">
-                <span id="brand-text"></span><span id="brand-cursor" class="brand-cursor"></span>
-              </h1>
-              <span class="pro-badge">PRO</span>
-            </div>
-            <svg class="auto-underline" viewBox="0 0 245 12" aria-hidden="true">
-              <defs>
-                <linearGradient id="uGrad" x1="0%" y1="0%" x2="100%" y2="0%">
-                  <stop offset="0%" stop-color="#f472b6"/>
-                  <stop offset="55%" stop-color="#fb923c"/>
-                  <stop offset="100%" stop-color="#fcd34d"/>
-                </linearGradient>
-              </defs>
-              <path d="M8 8 Q 122 2, 237 7" />
-            </svg>
-            <div id="brand-tagline" class="brand-tagline">
-              <span class="tag-line-rule"></span>
-              <span>Design Smart Forms · Craft Pro Reports</span>
-              <span class="tag-line-rule right"></span>
-            </div>
-          </div>
-
-          <button id="skip-splash-btn" type="button" class="mt-6 px-4 py-1.5 rounded-full bg-white/10 hover:bg-white/20 active:scale-95 border border-white/15 text-[11px] font-semibold text-white/80 backdrop-blur-sm transition">Tap to Skip</button>
+          <button id="skip-splash-btn" type="button" class="mt-4 px-4 py-2 rounded-[8px] bg-[#111827] hover:bg-[#1f2937] text-xs font-semibold text-white">Continue</button>
         </div>
-
         <footer id="splash-footer" class="splash-footer">
-          <div class="footer-text">powered By - <span>AmoSchools.com</span></div>
+          <div class="footer-text">powered By - AmoSchools.com</div>
         </footer>
       </main>
     </div>
@@ -615,7 +463,7 @@
     <header id="app-header" class="sticky top-0 z-30 bg-white surface-card border-b border-slate-200 px-3 sm:px-4 py-2.5 flex items-center justify-between shadow-sm hidden">
       <div class="flex items-center gap-2.5 min-w-0">
         <button id="header-back-btn" type="button" class="p-1.5 -ml-1 rounded-xl hover:bg-slate-100 transition" aria-label="Back"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="arrow-left" class="lucide lucide-arrow-left w-5 h-5"><path d="m12 19-7-7 7-7"></path><path d="M19 12H5"></path></svg></button>
-        <button id="header-brand-icon" type="button" class="w-9 h-9 rounded-2xl overflow-hidden flex items-center justify-center shrink-0 shadow-sm hidden cursor-pointer hover:opacity-90 active:scale-95 transition" title="App Info &amp; Settings" aria-label="App Info &amp; Settings"><img src="app-logo.png" alt="Report Studio Pro" class="w-9 h-9 object-cover" /></button>
+        <button id="header-brand-icon" type="button" class="w-9 h-9 rounded-2xl overflow-hidden flex items-center justify-center shrink-0 shadow-sm hidden cursor-pointer hover:opacity-90 active:scale-95 transition" title="App Info &amp; Settings" aria-label="App Info &amp; Settings"><img src="assets/report-studio-pro-logo.png" alt="" class="w-9 h-9 object-cover" /></button>
         <div class="min-w-0">
           <h2 id="header-title" class="text-sm font-extrabold truncate leading-tight">Report Studio Pro</h2>
           <p id="header-subtitle" class="text-[11px] text-slate-500 truncate">powered By - AmoSchools.com</p>
@@ -654,42 +502,44 @@
 
       <!-- CUSTOM FORM MODE -->
       <div id="mode-custom-form" class="flex-1 flex flex-col hidden">
-        <div class="px-4 pt-3 pb-2.5 bg-white surface-card border-b border-slate-200">
-          <div class="grid grid-cols-2 gap-2 bg-slate-100 surface-muted p-1.5 rounded-2xl">
-            <button id="tab-forms" type="button" class="py-2.5 px-3 rounded-xl text-sm font-bold bg-white text-indigo-600 shadow-sm flex items-center justify-center gap-2">
-              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="files" class="lucide lucide-files w-5 h-5"><path d="M20 7h-3a2 2 0 0 1-2-2V2"></path><path d="M9 18a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h7l4 4v10a2 2 0 0 1-2 2Z"></path><path d="M3 7.6v12.8A1.6 1.6 0 0 0 4.6 22h9.8"></path></svg><span>Your Forms</span>
-              <span id="forms-count-badge" class="px-2 py-0.5 text-xs rounded-full bg-indigo-100 text-indigo-700 font-bold">0</span>
+        <div class="px-4 pt-3 pb-3 bg-white surface-card border-b border-slate-200">
+          <div class="grid grid-cols-2 gap-2 bg-[#f4f5f8] p-[8px] rounded-[16px] border border-slate-200">
+            <button id="tab-forms" type="button" class="py-2 px-3 rounded-[8px] text-sm font-bold bg-[#111827] text-white flex items-center justify-center gap-2">
+              <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" data-lucide="files" class="lucide lucide-files w-[18px] h-[18px]"><path d="M20 7h-3a2 2 0 0 1-2-2V2"></path><path d="M9 18a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h7l4 4v10a2 2 0 0 1-2 2Z"></path><path d="M3 7.6v12.8A1.6 1.6 0 0 0 4.6 22h9.8"></path></svg><span>Your Forms</span>
+              <span id="forms-count-badge" class="px-2 py-0.5 text-xs rounded-full bg-white/15 text-white font-bold">0</span>
             </button>
-            <button id="tab-history" type="button" class="py-2.5 px-3 rounded-xl text-sm font-bold text-slate-600 flex items-center justify-center gap-2">
-              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="history" class="lucide lucide-history w-5 h-5"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"></path><path d="M3 3v5h5"></path><path d="M12 7v5l4 2"></path></svg><span>Report History</span>
+            <button id="tab-history" type="button" class="py-2 px-3 rounded-[8px] text-sm font-bold text-slate-600 flex items-center justify-center gap-2">
+              <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" data-lucide="history" class="lucide lucide-history w-[18px] h-[18px]"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"></path><path d="M3 3v5h5"></path><path d="M12 7v5l4 2"></path></svg><span>Report History</span>
               <span id="history-count-badge" class="px-2 py-0.5 text-xs rounded-full bg-slate-200 text-slate-700 font-bold">0</span>
             </button>
           </div>
         </div>
 
-        <section id="section-forms" class="flex-1 p-4 space-y-4">
-          <div>
-            <div class="flex items-center justify-between mb-2">
+        <section id="section-forms" class="flex-1 p-4 space-y-6">
+          <div class="bg-white surface-card rounded-[16px] border border-slate-200 p-[8px]">
+            <div class="flex items-center justify-between px-2 py-1.5 mb-2">
               <span class="text-xs font-extrabold text-slate-500 uppercase tracking-wider">Quick Form Gallery</span>
-              <label class="text-xs font-bold text-indigo-600 hover:underline cursor-pointer flex items-center gap-1"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="upload" class="lucide lucide-upload w-3.5 h-3.5"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="17 8 12 3 7 8"></polyline><line x1="12" x2="12" y1="3" y2="15"></line></svg> Import Form JSON<input id="import-form-json" type="file" accept=".json" class="hidden"></label>
+              <label class="text-xs font-bold text-[#111827] hover:underline cursor-pointer flex items-center gap-1"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" data-lucide="upload" class="lucide lucide-upload w-4 h-4"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="17 8 12 3 7 8"></polyline><line x1="12" x2="12" y1="3" y2="15"></line></svg> Import Form JSON<input id="import-form-json" type="file" accept=".json" class="hidden"></label>
             </div>
-            <div id="form-gallery-row" class="flex gap-2 overflow-x-auto h-scroll pb-1"><button type="button" data-gallery-idx="0" class="px-3.5 py-2 rounded-xl bg-white surface-card border border-slate-200 hover:border-indigo-400 text-xs font-bold shrink-0 shadow-sm flex items-center gap-1.5"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="plus-circle" class="lucide lucide-plus-circle w-3.5 h-3.5 text-indigo-600"><circle cx="12" cy="12" r="10"></circle><path d="M8 12h8"></path><path d="M12 8v8"></path></svg>Daily Inspection</button><button type="button" data-gallery-idx="1" class="px-3.5 py-2 rounded-xl bg-white surface-card border border-slate-200 hover:border-indigo-400 text-xs font-bold shrink-0 shadow-sm flex items-center gap-1.5"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="plus-circle" class="lucide lucide-plus-circle w-3.5 h-3.5 text-indigo-600"><circle cx="12" cy="12" r="10"></circle><path d="M8 12h8"></path><path d="M12 8v8"></path></svg>Lab Reading</button><button type="button" data-gallery-idx="2" class="px-3.5 py-2 rounded-xl bg-white surface-card border border-slate-200 hover:border-indigo-400 text-xs font-bold shrink-0 shadow-sm flex items-center gap-1.5"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="plus-circle" class="lucide lucide-plus-circle w-3.5 h-3.5 text-indigo-600"><circle cx="12" cy="12" r="10"></circle><path d="M8 12h8"></path><path d="M12 8v8"></path></svg>Attendance</button><button type="button" data-gallery-idx="3" class="px-3.5 py-2 rounded-xl bg-white surface-card border border-slate-200 hover:border-indigo-400 text-xs font-bold shrink-0 shadow-sm flex items-center gap-1.5"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="plus-circle" class="lucide lucide-plus-circle w-3.5 h-3.5 text-indigo-600"><circle cx="12" cy="12" r="10"></circle><path d="M8 12h8"></path><path d="M12 8v8"></path></svg>Sales Visit</button></div>
+            <div id="form-gallery-row" class="flex gap-2 overflow-x-auto h-scroll pb-1"><button type="button" data-gallery-idx="0" class="px-3 py-2 rounded-[8px] bg-[#f4f5f8] hover:bg-slate-200 text-xs font-bold text-[#111827] shrink-0 flex items-center gap-1.5"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" data-lucide="plus-circle" class="lucide lucide-plus-circle w-4 h-4"><circle cx="12" cy="12" r="10"></circle><path d="M8 12h8"></path><path d="M12 8v8"></path></svg>Daily Inspection</button><button type="button" data-gallery-idx="1" class="px-3 py-2 rounded-[8px] bg-[#f4f5f8] hover:bg-slate-200 text-xs font-bold text-[#111827] shrink-0 flex items-center gap-1.5"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" data-lucide="plus-circle" class="lucide lucide-plus-circle w-4 h-4"><circle cx="12" cy="12" r="10"></circle><path d="M8 12h8"></path><path d="M12 8v8"></path></svg>Lab Reading</button><button type="button" data-gallery-idx="2" class="px-3 py-2 rounded-[8px] bg-[#f4f5f8] hover:bg-slate-200 text-xs font-bold text-[#111827] shrink-0 flex items-center gap-1.5"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" data-lucide="plus-circle" class="lucide lucide-plus-circle w-4 h-4"><circle cx="12" cy="12" r="10"></circle><path d="M8 12h8"></path><path d="M12 8v8"></path></svg>Attendance</button><button type="button" data-gallery-idx="3" class="px-3 py-2 rounded-[8px] bg-[#f4f5f8] hover:bg-slate-200 text-xs font-bold text-[#111827] shrink-0 flex items-center gap-1.5"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" data-lucide="plus-circle" class="lucide lucide-plus-circle w-4 h-4"><circle cx="12" cy="12" r="10"></circle><path d="M8 12h8"></path><path d="M12 8v8"></path></svg>Sales Visit</button></div>
           </div>
 
-          <div class="flex items-center justify-between pt-1">
-            <span class="text-xs font-extrabold text-slate-500 uppercase tracking-wider">Your Forms</span>
-            <div id="view-toggle-group" class="flex items-center bg-slate-100 surface-muted p-1 rounded-xl border border-slate-200">
-              <button id="btn-grid-view" type="button" class="px-2.5 py-1 rounded-lg bg-white text-indigo-600 shadow-sm text-xs font-bold flex items-center gap-1" title="Grid View" aria-label="Grid View"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-3.5 h-3.5"><rect width="7" height="7" x="3" y="3" rx="1"></rect><rect width="7" height="7" x="14" y="3" rx="1"></rect><rect width="7" height="7" x="14" y="14" rx="1"></rect><rect width="7" height="7" x="3" y="14" rx="1"></rect></svg><span>Grid</span></button>
-              <button id="btn-list-view" type="button" class="px-2.5 py-1 rounded-lg text-slate-500 text-xs font-bold flex items-center gap-1" title="Card View" aria-label="List View"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-3.5 h-3.5"><path d="M3 12h.01"></path><path d="M3 18h.01"></path><path d="M3 6h.01"></path><path d="M8 12h13"></path><path d="M8 18h13"></path><path d="M8 6h13"></path></svg><span>Cards</span></button>
+          <div class="bg-white surface-card rounded-[16px] border border-slate-200 p-[8px] space-y-2.5">
+            <div class="flex items-center justify-between px-2 pt-1">
+              <span class="text-xs font-extrabold text-slate-500 uppercase tracking-wider">Your Forms</span>
+              <div id="view-toggle-group" class="flex items-center bg-[#f4f5f8] p-1 rounded-[12px] border border-slate-200">
+                <button id="btn-grid-view" type="button" class="px-2.5 py-1 rounded-[8px] bg-[#111827] text-white text-xs font-bold flex items-center gap-1" title="Grid View" aria-label="Grid View"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="w-4 h-4"><rect width="7" height="7" x="3" y="3" rx="1"></rect><rect width="7" height="7" x="14" y="3" rx="1"></rect><rect width="7" height="7" x="14" y="14" rx="1"></rect><rect width="7" height="7" x="3" y="14" rx="1"></rect></svg><span>Grid</span></button>
+                <button id="btn-list-view" type="button" class="px-2.5 py-1 rounded-[8px] text-slate-600 text-xs font-bold flex items-center gap-1" title="Card View" aria-label="List View"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="w-4 h-4"><path d="M3 12h.01"></path><path d="M3 18h.01"></path><path d="M3 6h.01"></path><path d="M8 12h13"></path><path d="M8 18h13"></path><path d="M8 6h13"></path></svg><span>Cards</span></button>
+              </div>
             </div>
-          </div>
 
-          <div id="forms-empty-state" class="flex-col items-center justify-center text-center py-12 px-6 bg-white surface-card rounded-2xl border border-slate-200 flex">
-            <div class="w-16 h-16 rounded-2xl bg-indigo-50 text-indigo-600 flex items-center justify-center mb-3"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="file-plus-2" class="lucide lucide-file-plus-2 w-8 h-8"><path d="M4 22h14a2 2 0 0 0 2-2V7l-5-5H6a2 2 0 0 0-2 2v4"></path><path d="M14 2v4a2 2 0 0 0 2 2h4"></path><path d="M3 15h6"></path><path d="M6 12v6"></path></svg></div>
-            <h3 class="text-base font-bold mb-1">No Custom Forms Yet</h3>
-            <p class="text-xs sm:text-sm text-slate-500 max-w-sm">Tap <span class="font-extrabold text-indigo-600">+</span> or pick a template from the Quick Form Gallery above.</p>
+            <div id="forms-empty-state" class="flex-col items-center justify-center text-center py-10 px-4 flex">
+              <div class="w-12 h-12 rounded-[8px] bg-[#f4f5f8] text-[#111827] flex items-center justify-center mb-2"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" data-lucide="file-plus-2" class="lucide lucide-file-plus-2 w-5 h-5"><path d="M4 22h14a2 2 0 0 0 2-2V7l-5-5H6a2 2 0 0 0-2 2v4"></path><path d="M14 2v4a2 2 0 0 0 2 2h4"></path><path d="M3 15h6"></path><path d="M6 12v6"></path></svg></div>
+              <h3 class="text-base font-bold text-[#111827]">No Custom Forms Yet</h3>
+              <p class="text-xs text-slate-500 mt-1 max-w-sm">Tap <span class="font-extrabold text-[#111827]">+</span> or pick a template from the Quick Form Gallery above.</p>
+            </div>
+            <div id="forms-container" class="divide-y divide-slate-200"></div>
           </div>
-          <div id="forms-container" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3"></div>
         </section>
 
         <section id="section-history" class="hidden flex-1 p-4 space-y-3">
@@ -911,7 +761,7 @@
                 <button id="btn-del-page" type="button" class="px-1.5 h-6 rounded-lg bg-rose-700/80 hover:bg-rose-600 font-bold" title="Delete Page">Del</button>
               </div>
               <div class="bg-slate-950/55 backdrop-blur border border-white/15 rounded-xl px-1 py-0.5 flex items-center gap-1 text-white">
-                <button id="btn-open-size-studio" type="button" class="h-7 px-2 rounded-lg bg-indigo-600/85 hover:bg-indigo-500 text-white text-[11px] font-extrabold shrink-0 flex items-center gap-1" title="Canvas Size & Custom Dimension">📐 <span id="util-size-label">A4</span></button>
+                <button id="btn-open-size-studio" type="button" class="h-7 px-2 rounded-lg bg-indigo-600/85 hover:bg-indigo-500 text-white text-[11px] font-extrabold shrink-0 flex items-center gap-1" title="Canvas Size & Custom Dimension"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="inline w-4 h-4 mr-1"><path d="M21.3 15.3a2.4 2.4 0 0 1 0 3.4l-2.6 2.6a2.4 2.4 0 0 1-3.4 0L2.7 8.7a2.41 2.41 0 0 1 0-3.4l2.6-2.6a2.41 2.41 0 0 1 3.4 0Z"/><path d="m14.5 12.5 2-2"/><path d="m11.5 9.5 2-2"/><path d="m8.5 6.5 2-2"/><path d="m17.5 15.5 2-2"/></svg><span id="util-size-label">A4</span></button>
                 <button id="ribbon-zoom-out" type="button" class="w-7 h-7 rounded-lg bg-slate-800/80 hover:bg-indigo-600 flex items-center justify-center font-bold text-sm" title="Zoom Out">−</button>
                 <span id="ribbon-zoom-label" class="px-1 text-[11px] font-mono font-bold min-w-[36px] text-center">44%</span>
                 <button id="ribbon-zoom-in" type="button" class="w-7 h-7 rounded-lg bg-slate-800/80 hover:bg-indigo-600 flex items-center justify-center font-bold text-sm" title="Zoom In">+</button>
@@ -927,7 +777,7 @@
             <div id="canvas-sizer" class="mx-auto relative" style="width: 363px; height: 508px;">
               <div id="canvas-zoom-container" style="transform-origin: left top; transform: scale(0.44);">
                 <div id="canvas-margin-frame" class="bg-slate-400/20 shadow-2xl inline-block" style="padding: 16px;">
-                  <div id="page-canvas-surface" class="relative bg-white overflow-hidden" style="width: 794px; height: 1123px; touch-action: auto; --inv-zoom: 2.272727272727273; background: rgb(255, 255, 255); border-width: 4px; border-style: solid; border-color: rgb(79, 70, 229);"><div style="position:absolute;top:24px;right:24px;bottom:24px;left:24px;border:1px dashed rgba(99,102,241,0.28);pointer-events:none;"></div><div data-wb-id="id_mwu8gbdx_50e1g" class="wb-obj wb-selected  " style="left:40px; top:140px; width:320px; height:56px; font-family:'Inter', sans-serif; font-size:16px; letter-spacing:0px; color:#0f172a; background:transparent; border:0px solid transparent; border-radius:10px; font-weight:500; font-style:normal; text-decoration:none; opacity:1; mix-blend-mode:normal; transform:rotate(0deg) scaleX(1) scaleY(1);    "><div class="w-full h-full flex items-center overflow-hidden" style="padding:0px; justify-content:center; text-align:center;"><span data-editable-id="id_mwu8gbdx_50e1g" class="direct-text-span" style="padding:6px; background:transparent; border:0px solid transparent; border-radius:6px;  " contenteditable="true" inputmode="text">Ghjnkkkcc</span></div><div class="rotate-stem"></div><div class="rotate-handle" data-rotate-id="id_mwu8gbdx_50e1g"></div><div class="resize-handle rh-nw" data-rh="nw"></div><div class="resize-handle rh-n" data-rh="n"></div><div class="resize-handle rh-ne" data-rh="ne"></div><div class="resize-handle rh-e" data-rh="e"></div><div class="resize-handle rh-se" data-rh="se"></div><div class="resize-handle rh-s" data-rh="s"></div><div class="resize-handle rh-sw" data-rh="sw"></div><div class="resize-handle rh-w" data-rh="w"></div><div class="canva-float-bar" data-float-bar="1"><button type="button" data-float-act="edit" title="Edit Text">Edit</button><button type="button" data-float-act="copy" title="Copy">Copy</button><button type="button" data-float-act="dup" title="Duplicate">Dup</button><button type="button" data-float-act="front" title="Front">↑</button><button type="button" data-float-act="back" title="Back">↓</button><button type="button" data-float-act="lock" title="Lock">🔒</button><button type="button" data-float-act="del" class="text-rose-400" title="Delete">✕</button></div></div><svg id="wb-draw-svg" width="794" height="1123" style="position:absolute;inset:0;pointer-events:none;z-index:25;"></svg></div>
+                  <div id="page-canvas-surface" class="relative bg-white overflow-hidden" style="width: 794px; height: 1123px; touch-action: auto; --inv-zoom: 2.272727272727273; background: rgb(255, 255, 255); border-width: 4px; border-style: solid; border-color: rgb(79, 70, 229);"><div style="position:absolute;top:24px;right:24px;bottom:24px;left:24px;border:1px dashed rgba(99,102,241,0.28);pointer-events:none;"></div><div data-wb-id="id_mwu8gbdx_50e1g" class="wb-obj wb-selected  " style="left:40px; top:140px; width:320px; height:56px; font-family:'Inter', sans-serif; font-size:16px; letter-spacing:0px; color:#0f172a; background:transparent; border:0px solid transparent; border-radius:10px; font-weight:500; font-style:normal; text-decoration:none; opacity:1; mix-blend-mode:normal; transform:rotate(0deg) scaleX(1) scaleY(1);    "><div class="w-full h-full flex items-center overflow-hidden" style="padding:0px; justify-content:center; text-align:center;"><span data-editable-id="id_mwu8gbdx_50e1g" class="direct-text-span" style="padding:6px; background:transparent; border:0px solid transparent; border-radius:6px;  " contenteditable="true" inputmode="text">Ghjnkkkcc</span></div><div class="rotate-stem"></div><div class="rotate-handle" data-rotate-id="id_mwu8gbdx_50e1g"></div><div class="resize-handle rh-nw" data-rh="nw"></div><div class="resize-handle rh-n" data-rh="n"></div><div class="resize-handle rh-ne" data-rh="ne"></div><div class="resize-handle rh-e" data-rh="e"></div><div class="resize-handle rh-se" data-rh="se"></div><div class="resize-handle rh-s" data-rh="s"></div><div class="resize-handle rh-sw" data-rh="sw"></div><div class="resize-handle rh-w" data-rh="w"></div><div class="canva-float-bar" data-float-bar="1"><button type="button" data-float-act="edit" title="Edit Text">Edit</button><button type="button" data-float-act="copy" title="Copy">Copy</button><button type="button" data-float-act="dup" title="Duplicate">Dup</button><button type="button" data-float-act="front" title="Front">↑</button><button type="button" data-float-act="back" title="Back">↓</button><button type="button" data-float-act="lock" title="Lock">Lock</button><button type="button" data-float-act="del" class="text-rose-400" title="Delete">✕</button></div></div><svg id="wb-draw-svg" width="794" height="1123" style="position:absolute;inset:0;pointer-events:none;z-index:25;"></svg></div>
                 </div>
               </div>
             </div>
@@ -1500,7 +1350,7 @@
   <option value="hdwall">Desktop HD (1920×1080)</option>
 </optgroup>
 <optgroup label="Custom Dimension">
-  <option value="custom">✦ Custom Size (Width × Height + Unit)...</option>
+  <option value="custom">Custom Size (Width × Height + Unit)...</option>
 </optgroup></select>
             <span class="text-[10px] text-slate-400 font-bold mt-1">Page Size</span>
           </div>
@@ -2033,7 +1883,7 @@ Date: 24/11/2026
           </div>
           <div class="grid grid-cols-2 gap-3">
             <div><label class="block text-xs font-bold uppercase mb-1.5">2. Paper Size</label><select id="setup-size-select" class="w-full px-3 py-3 rounded-xl border border-slate-300 text-sm font-semibold bg-white"><optgroup label="Custom Dimension">
-  <option value="custom">✦ Custom Size (Width × Height + Unit)...</option>
+  <option value="custom">Custom Size (Width × Height + Unit)...</option>
 </optgroup>
 <optgroup label="MS Word & MS Excel Documents (Default: A4)">
   <option value="a4" selected>A4 (210×297 mm)</option>
@@ -2331,7 +2181,7 @@ Date: 24/11/2026
       { id: 'formula', label: 'Formula (=)', icon: 'calculator', desc: 'math.js engine' },
       { id: 'dropdown', label: 'Dropdown', icon: 'chevron-down-square', desc: 'Single / Multi' },
       { id: 'multiselect', label: 'Multiple Choice', icon: 'check-square', desc: 'Multi chips' },
-      { id: 'tick', label: 'Tick Mark', icon: 'check-circle', desc: 'Yes/No ✔/✘' },
+      { id: 'tick', label: 'Tick Mark', icon: 'check-circle', desc: 'Yes/No' },
       { id: 'rating', label: 'Rating (Stars)', icon: 'star', desc: '1–5 stars' },
       { id: 'slider', label: 'Slider (0–100)', icon: 'sliders-horizontal', desc: 'Range slider' },
       { id: 'phone', label: 'Phone / Email', icon: 'phone', desc: 'Contact field' },
@@ -2721,8 +2571,8 @@ Date: 24/11/2026
         const isForm = state.bottomMode === 'form';
         document.getElementById('mode-custom-form').classList.toggle('hidden', !isForm);
         document.getElementById('mode-custom-report').classList.toggle('hidden', isForm);
-        document.getElementById('nav-custom-form').className = isForm ? 'py-2.5 px-3 rounded-xl bg-indigo-50 text-indigo-700 font-bold text-sm flex items-center justify-center gap-2' : 'py-2.5 px-3 rounded-xl text-slate-600 font-bold text-sm flex items-center justify-center gap-2';
-        document.getElementById('nav-custom-report').className = !isForm ? 'py-2.5 px-3 rounded-xl bg-indigo-50 text-indigo-700 font-bold text-sm flex items-center justify-center gap-2' : 'py-2.5 px-3 rounded-xl text-slate-600 font-bold text-sm flex items-center justify-center gap-2';
+        document.getElementById('nav-custom-form').className = isForm ? 'py-2 px-3 rounded-[8px] bg-[#111827] text-white font-bold text-sm flex items-center justify-center gap-2' : 'py-2 px-3 rounded-[8px] text-slate-600 font-bold text-sm flex items-center justify-center gap-2';
+        document.getElementById('nav-custom-report').className = !isForm ? 'py-2 px-3 rounded-[8px] bg-[#111827] text-white font-bold text-sm flex items-center justify-center gap-2' : 'py-2 px-3 rounded-[8px] text-slate-600 font-bold text-sm flex items-center justify-center gap-2';
         document.getElementById('view-toggle-group').classList.toggle('hidden', !(isForm && state.activeTab === 'forms' && state.currentScreen === 'dashboard'));
         document.getElementById('forms-count-badge').textContent = state.forms.length;
         document.getElementById('history-count-badge').textContent = state.history.length;
@@ -2754,11 +2604,11 @@ Date: 24/11/2026
         if (!state.forms.length) { emptyEl.classList.remove('hidden'); emptyEl.classList.add('flex'); container.innerHTML = ''; return; }
         emptyEl.classList.add('hidden'); emptyEl.classList.remove('flex');
         if (state.viewMode === 'grid') {
-          container.className = 'grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3';
-          container.innerHTML = state.forms.map(form => `<div data-open-form="${form.id}" class="bg-white surface-card rounded-2xl border border-slate-200 p-4 shadow-sm hover:border-indigo-400 cursor-pointer flex flex-col justify-between min-h-[140px]"><div class="flex items-start justify-between mb-2"><div class="w-9 h-9 rounded-xl bg-indigo-50 text-indigo-600 flex items-center justify-center"><i data-lucide="file-spreadsheet" class="w-5 h-5"></i></div><button type="button" data-menu-form="${form.id}" class="p-1.5 rounded-xl text-slate-400 hover:bg-slate-100"><i data-lucide="more-vertical" class="w-5 h-5"></i></button></div><div><h4 class="text-base font-extrabold truncate mb-1.5">${esc(form.name)}</h4><div class="space-y-1">${form.fields.slice(0, 3).map(f => `<div class="text-xs text-slate-500 truncate">• ${esc(f.identity)}</div>`).join('')}</div></div></div>`).join('');
+          container.className = 'grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-2.5 p-1';
+          container.innerHTML = state.forms.map(form => `<div data-open-form="${form.id}" class="bg-[#f4f5f8] rounded-[8px] border border-slate-200 p-3 hover:border-[#111827] cursor-pointer flex flex-col justify-between min-h-[120px]"><div class="flex items-start justify-between mb-2"><div class="w-8 h-8 rounded-[6px] bg-[#111827] text-white flex items-center justify-center"><i data-lucide="file-spreadsheet" class="w-4 h-4"></i></div><button type="button" data-menu-form="${form.id}" class="p-1 rounded-[6px] text-slate-500 hover:bg-slate-200"><i data-lucide="more-vertical" class="w-4 h-4"></i></button></div><div><h4 class="text-sm font-bold text-[#111827] truncate mb-1">${esc(form.name)}</h4><div class="space-y-0.5">${form.fields.slice(0, 3).map(f => `<div class="text-xs text-slate-500 truncate">${esc(f.identity)}</div>`).join('')}</div></div></div>`).join('');
         } else {
-          container.className = 'flex flex-col gap-2.5';
-          container.innerHTML = state.forms.map(form => `<div data-open-form="${form.id}" class="bg-white surface-card rounded-2xl border border-slate-200 px-4 py-3 shadow-sm hover:border-indigo-400 cursor-pointer flex items-center justify-between"><div class="min-w-0"><h4 class="text-base font-bold truncate">${esc(form.name)}</h4><span class="text-xs text-slate-500">${form.fields.length} fields</span></div><button type="button" data-menu-form="${form.id}" class="p-1.5 rounded-xl text-slate-400"><i data-lucide="more-vertical" class="w-5 h-5"></i></button></div>`).join('');
+          container.className = 'flex flex-col divide-y divide-slate-200';
+          container.innerHTML = state.forms.map(form => `<div data-open-form="${form.id}" class="px-3 py-3 hover:bg-[#f4f5f8] cursor-pointer flex items-center justify-between"><div class="min-w-0 space-y-[3px]"><h4 class="text-sm font-bold text-[#111827] truncate">${esc(form.name)}</h4><span class="block text-xs text-slate-500">${form.fields.length} fields</span></div><button type="button" data-menu-form="${form.id}" class="p-1.5 rounded-[6px] text-slate-500 hover:bg-slate-200"><i data-lucide="more-vertical" class="w-4 h-4"></i></button></div>`).join('');
         }
       },
       renderHistoryList() {
@@ -2785,11 +2635,11 @@ Date: 24/11/2026
         if (!state.customReports.length) { emptyEl.classList.remove('hidden'); emptyEl.classList.add('flex'); container.innerHTML = ''; return; }
         emptyEl.classList.add('hidden'); emptyEl.classList.remove('flex');
         if (state.viewMode === 'list') {
-          container.className = 'flex flex-col gap-2.5';
-          container.innerHTML = state.customReports.map(cr => `<div data-open-cr="${cr.id}" class="bg-white surface-card rounded-2xl border border-slate-200 px-4 py-3 shadow-sm hover:border-indigo-400 cursor-pointer flex justify-between items-center"><div class="min-w-0"><h4 class="text-base font-extrabold truncate">${esc(cr.title)}</h4><span class="text-xs text-slate-500">${(cr.pages || []).length || 1} page(s)</span></div><button type="button" data-del-cr="${cr.id}" class="p-1.5 text-slate-400 hover:text-rose-600"><i data-lucide="trash-2" class="w-4 h-4"></i></button></div>`).join('');
+          container.className = 'flex flex-col divide-y divide-slate-200';
+          container.innerHTML = state.customReports.map(cr => `<div data-open-cr="${cr.id}" class="px-3 py-3 hover:bg-[#f4f5f8] cursor-pointer flex justify-between items-center"><div class="min-w-0 space-y-[3px]"><h4 class="text-sm font-bold text-[#111827] truncate">${esc(cr.title)}</h4><span class="block text-xs text-slate-500">${(cr.pages || []).length || 1} page(s)</span></div><button type="button" data-del-cr="${cr.id}" class="p-1.5 text-slate-400 hover:text-rose-600"><i data-lucide="trash-2" class="w-4 h-4"></i></button></div>`).join('');
         } else {
-          container.className = 'grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3';
-          container.innerHTML = state.customReports.map(cr => `<div data-open-cr="${cr.id}" class="bg-white surface-card rounded-2xl border border-slate-200 p-4 shadow-sm hover:border-indigo-400 cursor-pointer flex justify-between items-start"><div class="min-w-0"><h4 class="text-base font-extrabold truncate">${esc(cr.title)}</h4><span class="text-xs text-slate-500">${(cr.pages || []).length || 1} page(s)</span></div><button type="button" data-del-cr="${cr.id}" class="p-1.5 text-slate-400 hover:text-rose-600"><i data-lucide="trash-2" class="w-4 h-4"></i></button></div>`).join('');
+          container.className = 'grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-2.5 p-1';
+          container.innerHTML = state.customReports.map(cr => `<div data-open-cr="${cr.id}" class="bg-[#f4f5f8] rounded-[8px] border border-slate-200 p-3 hover:border-[#111827] cursor-pointer flex justify-between items-start"><div class="min-w-0 space-y-[3px]"><h4 class="text-sm font-bold text-[#111827] truncate">${esc(cr.title)}</h4><span class="block text-xs text-slate-500">${(cr.pages || []).length || 1} page(s)</span></div><button type="button" data-del-cr="${cr.id}" class="p-1 text-slate-400 hover:text-rose-600"><i data-lucide="trash-2" class="w-4 h-4"></i></button></div>`).join('');
         }
       },
       openPreviewModal(title, htmlContent, onProceed) {
@@ -2903,13 +2753,13 @@ Date: 24/11/2026
           const motionCSS = (mObj.type && mMap[mObj.type]) ? `animation:${mMap[mObj.type]} ${mObj.speed || 1.2}s ease-in-out ${mObj.loop ? 'infinite' : '1'} both;` : '';
           const padBoxCSS = (['image','icon','svgshape','qr'].includes(item.kind) && item.textPadding) ? `padding:${item.textPadding}px;` : '';
           const styleStr = `left:${item.x}px; top:${item.y}px; width:${item.w}px; height:${item.h}px; font-family:${item.fontFamily || "'Inter', sans-serif"}; font-size:${item.fontSize || 16}px; letter-spacing:${item.letterSpacing || 0}px; color:${item.color}; background:${((item.textMode === 'direct') || (item.kind === 'text' && item.textMode !== 'box')) ? 'transparent' : bgVal}; border:${((item.textMode === 'direct') || (item.kind === 'text' && item.textMode !== 'box')) ? '0px solid transparent' : `${item.borderWidth || 0}px ${item.borderStyle || 'solid'} ${item.borderColor || 'transparent'}`}; border-radius:${item.borderRadius || 0}px; font-weight:${item.bold ? '800' : '500'}; font-style:${item.italic ? 'italic' : 'normal'}; text-decoration:${textDeco}; opacity:${(item.opacity ?? 100) / 100}; mix-blend-mode:${item.blendMode || 'normal'}; transform:rotate(${item.rotation || 0}deg) scaleX(${item.flipH ? -1 : 1}) scaleY(${item.flipV ? -1 : 1})${tilt3d}; ${padBoxCSS} ${fxCSS} ${strokeCSS} ${motionCSS}`;
-          const floatBarHTML = isSel ? `<div class="canva-float-bar" data-float-bar="1">${(['text','shape'].includes(item.kind) && item.shapeType !== 'line') ? `<button type="button" data-float-act="edit" title="Edit Text">Edit</button>` : ''}<button type="button" data-float-act="copy" title="Copy">Copy</button><button type="button" data-float-act="dup" title="Duplicate">Dup</button><button type="button" data-float-act="front" title="Front">↑</button><button type="button" data-float-act="back" title="Back">↓</button><button type="button" data-float-act="lock" title="Lock">${item.locked ? '🔓' : '🔒'}</button><button type="button" data-float-act="del" class="text-rose-400" title="Delete">✕</button></div>` : '';
+          const floatBarHTML = isSel ? `<div class="canva-float-bar" data-float-bar="1">${(['text','shape'].includes(item.kind) && item.shapeType !== 'line') ? `<button type="button" data-float-act="edit" title="Edit Text">Edit</button>` : ''}<button type="button" data-float-act="copy" title="Copy">Copy</button><button type="button" data-float-act="dup" title="Duplicate">Dup</button><button type="button" data-float-act="front" title="Front">↑</button><button type="button" data-float-act="back" title="Back">↓</button><button type="button" data-float-act="lock" title="Lock">${item.locked ? 'Unlock' : 'Lock'}</button><button type="button" data-float-act="del" class="text-rose-400" title="Delete">✕</button></div>` : '';
           const handlesHTML = (isSel && !item.locked ? `<div class="rotate-stem"></div><div class="rotate-handle" data-rotate-id="${item.id}"></div><div class="resize-handle rh-nw" data-rh="nw"></div><div class="resize-handle rh-n" data-rh="n"></div><div class="resize-handle rh-ne" data-rh="ne"></div><div class="resize-handle rh-e" data-rh="e"></div><div class="resize-handle rh-se" data-rh="se"></div><div class="resize-handle rh-s" data-rh="s"></div><div class="resize-handle rh-sw" data-rh="sw"></div><div class="resize-handle rh-w" data-rh="w"></div>` : '') + floatBarHTML;
 
           let inner = '';
           if (item.kind === 'field') {
             const field = form ? form.fields.find(f => f.id === item.fieldId) : null;
-            if (!field) inner = `<div class="w-full h-full px-3 flex items-center justify-between text-rose-600 font-bold"><span>⚠ Broken Link</span></div>`;
+            if (!field) inner = `<div class="w-full h-full px-3 flex items-center justify-between text-rose-600 font-bold"><span>Broken Link</span></div>`;
             else inner = `<div class="w-full h-full px-3 flex items-center justify-between gap-2 overflow-hidden"><span class="truncate">${esc(field.identity)}</span><span class="font-extrabold shrink-0">${esc(Engine.resolveFieldValue(field))}</span></div>`;
           } else if (item.kind === 'table') {
             const td = Engine.getTableData(form);
@@ -3440,7 +3290,7 @@ Date: 24/11/2026
           valHtml = `<div class="w-32"><div class="text-right font-bold text-xs mb-0.5">${esc(e.displayValue)}</div><div class="w-full h-1.5 bg-slate-200 rounded-full overflow-hidden"><div style="width:${pct}%;background:${theme}" class="h-full"></div></div></div>`;
         } else if (e.type === 'tick') {
           const ok = e.raw === 'Yes';
-          valHtml = `<span class="px-2 py-0.5 rounded-full text-xs font-bold ${ok ? 'bg-emerald-100 text-emerald-700' : 'bg-rose-100 text-rose-700'}">${ok ? '✔ Yes' : '✘ No'}</span>`;
+          valHtml = `<span class="px-2 py-0.5 rounded-full text-xs font-bold ${ok ? 'bg-emerald-100 text-emerald-700' : 'bg-rose-100 text-rose-700'}">${ok ? 'Yes Yes' : 'No No'}</span>`;
         }
         return `<div class="flex items-center justify-between px-4 py-2.5 border-b border-slate-100 ${i % 2 === 1 ? 'bg-slate-50/70' : ''} text-xs sm:text-sm"><span class="font-semibold text-slate-700">${i + 1}. ${esc(e.identity)}</span>${valHtml}</div>`;
       }).join('');
@@ -4032,7 +3882,7 @@ Date: 24/11/2026
             <button type="button" data-esub-act="inline-edit" class="esub-pill bg-indigo-600 border-indigo-400 text-white">⌨ Keyboard</button>
             <button type="button" data-esub-act="mode-direct" class="esub-pill ${isDirect ? 'active' : ''}">Direct Text</button>
             <button type="button" data-esub-act="mode-box" class="esub-pill ${!isDirect ? 'active' : ''}">Box Text</button>
-            <button type="button" data-esub-act="open-cs-sel" class="esub-pill">🎨 Color Words</button>
+            <button type="button" data-esub-act="open-cs-sel" class="esub-pill"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="inline w-4 h-4 mr-1"><circle cx="13.5" cy="6.5" r=".5" fill="currentColor"/><circle cx="17.5" cy="10.5" r=".5" fill="currentColor"/><circle cx="8.5" cy="7.5" r=".5" fill="currentColor"/><circle cx="6.5" cy="12.5" r=".5" fill="currentColor"/><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.835-.437-1.125-.29-.289-.438-.652-.438-1.125a1.64 1.64 0 0 1 1.668-1.668h1.996c3.051 0 5.555-2.503 5.555-5.554C21.965 6.012 17.461 2 12 2z"/></svg>Color Words</button>
             <select id="esub-font-family" class="px-2 py-1 rounded-lg bg-slate-800 border border-slate-700 text-white text-[11px] font-bold max-w-[140px] shrink-0"><optgroup label="MS Word & Classic Office">  <option value="'Inter', sans-serif">Inter (Modern)</option>  <option value="'Carlito', Calibri, sans-serif">Calibri (MS Word)</option>  <option value="'Arimo', Arial, sans-serif">Arial (MS Word)</option>  <option value="'Tinos', 'Times New Roman', serif">Times New Roman</option>  <option value="'Caladea', Cambria, serif">Cambria (MS Word)</option>  <option value="Georgia, serif">Georgia</option>  <option value="Verdana, sans-serif">Verdana</option>  <option value="Tahoma, sans-serif">Tahoma</option>  <option value="'Trebuchet MS', sans-serif">Trebuchet MS</option>  <option value="'EB Garamond', Garamond, serif">Garamond</option>  <option value="'Century Gothic', 'Raleway', sans-serif">Century Gothic</option>  <option value="'Courier Prime', 'Courier New', monospace">Courier New</option>  <option value="'JetBrains Mono', Consolas, monospace">Consolas / Mono</option>  <option value="'Roboto', sans-serif">Roboto</option>  <option value="'Open Sans', sans-serif">Open Sans</option>  <option value="'Lato', sans-serif">Lato</option></optgroup><optgroup label="Stylish Design & Display">  <option value="'Playfair Display', serif">Playfair Display</option>  <option value="'Cinzel', serif">Cinzel (Royal)</option>  <option value="'Bebas Neue', sans-serif">Bebas Neue (Poster)</option>  <option value="'Anton', sans-serif">Anton (Impact Bold)</option>  <option value="'Oswald', sans-serif">Oswald</option>  <option value="'Montserrat', sans-serif">Montserrat</option>  <option value="'Poppins', sans-serif">Poppins</option>  <option value="'Raleway', sans-serif">Raleway</option>  <option value="'Merriweather', serif">Merriweather</option>  <option value="'Abril Fatface', serif">Abril Fatface</option>  <option value="'Alfa Slab One', serif">Alfa Slab One</option>  <option value="'Righteous', sans-serif">Righteous</option>  <option value="'Lobster', cursive">Lobster</option>  <option value="'Pacifico', cursive">Pacifico</option>  <option value="'Dancing Script', cursive">Dancing Script</option>  <option value="'Great Vibes', cursive">Great Vibes (Script)</option>  <option value="'Caveat', cursive">Caveat (Handwriting)</option>  <option value="'Permanent Marker', cursive">Permanent Marker</option></optgroup><optgroup label="Odia Stylish Fonts (ଓଡ଼ିଆ)">  <option value="'Baloo Bhaina 2', 'Noto Sans Oriya', sans-serif">Baloo Bhaina 2 (Stylish Odia)</option>  <option value="'Anek Odia', 'Noto Sans Oriya', sans-serif">Anek Odia (Modern Bold)</option>  <option value="'Tiro Oriya', 'Noto Serif Oriya', serif">Tiro Oriya (Classic Literary)</option>  <option value="'Noto Sans Oriya', sans-serif">Noto Sans Oriya (Clean)</option>  <option value="'Noto Serif Oriya', serif">Noto Serif Oriya (Official)</option></optgroup><optgroup label="Hindi Stylish Fonts (हिन्दी)">  <option value="'Rozha One', 'Noto Serif Devanagari', serif">Rozha One (Bold Poster Hindi)</option>  <option value="'Yatra One', 'Noto Sans Devanagari', serif">Yatra One (Artistic Hindi)</option>  <option value="'Kalam', 'Noto Sans Devanagari', cursive">Kalam (Handwritten Hindi)</option>  <option value="'Amita', 'Noto Serif Devanagari', cursive">Amita (Calligraphy Hindi)</option>  <option value="'Tillana', 'Noto Sans Devanagari', cursive">Tillana (Stylish Brush Hindi)</option>  <option value="'Modak', 'Noto Sans Devanagari', cursive">Modak (Display Bubble Hindi)</option>  <option value="'Tiro Devanagari Hindi', serif">Tiro Devanagari (Classic Print)</option>  <option value="'Poppins', 'Noto Sans Devanagari', sans-serif">Poppins Hindi (Geometric)</option>  <option value="'Noto Sans Devanagari', sans-serif">Noto Sans Devanagari (Clean)</option>  <option value="'Noto Serif Devanagari', serif">Noto Serif Devanagari (Official)</option></optgroup></select>
             <button type="button" data-esub-act="fs-minus" class="esub-pill">A-</button>
             <span class="text-[11px] font-bold text-indigo-300 shrink-0">${sel.fontSize || 16}px</span>
@@ -4112,7 +3962,7 @@ Date: 24/11/2026
             ['#fecdd3', 'Rose'], ['#e0e7ff', 'Indigo'], ['#ffffff', 'White'], ['#0f172a', 'Dark']
           ];
           sub.innerHTML = `${closeBtn}
-            <button type="button" data-esub-act="open-cs-text" class="esub-pill bg-indigo-600 border-indigo-400 text-white">🎨 RGB / Gradient</button>
+            <button type="button" data-esub-act="open-cs-text" class="esub-pill bg-indigo-600 border-indigo-400 text-white"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="inline w-4 h-4 mr-1"><circle cx="13.5" cy="6.5" r=".5" fill="currentColor"/><circle cx="17.5" cy="10.5" r=".5" fill="currentColor"/><circle cx="8.5" cy="7.5" r=".5" fill="currentColor"/><circle cx="6.5" cy="12.5" r=".5" fill="currentColor"/><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.835-.437-1.125-.29-.289-.438-.652-.438-1.125a1.64 1.64 0 0 1 1.668-1.668h1.996c3.051 0 5.555-2.503 5.555-5.554C21.965 6.012 17.461 2 12 2z"/></svg>RGB / Gradient</button>
             <button type="button" data-esub-act="open-cs-hl" class="esub-pill">Text Highlight</button>
             <button type="button" data-esub-act="open-cs-box" class="esub-pill">Box Fill</button>
             <label class="flex items-center gap-1 bg-slate-800 px-2 py-1 rounded-lg border border-slate-700 shrink-0">Text/Icon <input id="esub-fg" type="color" value="${(sel.color && sel.color.startsWith('#')) ? sel.color : '#0f172a'}" class="w-6 h-5 rounded cursor-pointer bg-transparent border-0" /></label>
@@ -4131,7 +3981,7 @@ Date: 24/11/2026
             <label class="flex items-center gap-1 bg-slate-800 px-2 py-1 rounded-lg border border-slate-700 shrink-0">Box Bdr <input id="esub-bw" type="range" min="0" max="16" value="${bw}" class="w-16 accent-indigo-500" /><span>${bw}px</span></label>
             <label class="flex items-center gap-1 bg-slate-800 px-2 py-1 rounded-lg border border-slate-700 shrink-0">Text Bdr <input id="esub-tbw" type="range" min="0" max="12" value="${tbw}" class="w-16 accent-sky-500" /><span>${tbw}px</span></label>
             <label class="flex items-center gap-1 bg-slate-800 px-2 py-1 rounded-lg border border-slate-700 shrink-0">Stroke <input id="esub-sw" type="range" min="0" max="6" step="0.5" value="${sw}" class="w-16 accent-amber-500" /><span>${sw}px</span></label>
-            <button type="button" data-esub-act="open-cs-bdr" class="esub-pill">🎨 Border Color</button>
+            <button type="button" data-esub-act="open-cs-bdr" class="esub-pill"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="inline w-4 h-4 mr-1"><circle cx="13.5" cy="6.5" r=".5" fill="currentColor"/><circle cx="17.5" cy="10.5" r=".5" fill="currentColor"/><circle cx="8.5" cy="7.5" r=".5" fill="currentColor"/><circle cx="6.5" cy="12.5" r=".5" fill="currentColor"/><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.835-.437-1.125-.29-.289-.438-.652-.438-1.125a1.64 1.64 0 0 1 1.668-1.668h1.996c3.051 0 5.555-2.503 5.555-5.554C21.965 6.012 17.461 2 12 2z"/></svg>Border Color</button>
             <button type="button" data-esub-act="open-cs-stroke" class="esub-pill">Stroke Color</button>
             ${['solid', 'dashed', 'dotted', 'double'].map(st => `<button type="button" data-esub-bstyle="${st}" class="esub-pill ${bs === st ? 'active' : ''}">${st}</button>`).join('')}
             <label class="flex items-center gap-1 bg-slate-800 px-2 py-1 rounded-lg border border-slate-700 shrink-0">Radius <input id="esub-br" type="range" min="0" max="100" value="${br}" class="w-16 accent-indigo-500" /><span>${br}px</span></label>
@@ -4167,7 +4017,7 @@ Date: 24/11/2026
             <button type="button" data-esub-act="back" class="esub-pill">↓ Send Back</button>
             <button type="button" data-esub-act="dup" class="esub-pill">Duplicate</button>
             <button type="button" data-esub-act="copy-style" class="esub-pill">Copy Style</button>
-            <button type="button" data-esub-act="lock" class="esub-pill ${sel.locked ? 'active' : ''}">${sel.locked ? '🔓 Unlock' : '🔒 Lock'}</button>
+            <button type="button" data-esub-act="lock" class="esub-pill ${sel.locked ? 'active' : ''}">${sel.locked ? 'Unlock Unlock' : 'Lock Lock'}</button>
             <button type="button" data-esub-act="del" class="esub-pill bg-rose-700 border-rose-500 text-white">✕ Delete</button>
           `;
         }
@@ -4613,101 +4463,23 @@ Date: 24/11/2026
         rdv.addEventListener('gesturestart', (e) => e.preventDefault(), { passive: false });
         rdv.addEventListener('wheel', (e) => { if (e.ctrlKey) e.preventDefault(); }, { passive: false });
       }
-      // 3D Final Splash Screen Engine (6.5s first launch, 3.0s returning)
-      (function init3DSplash() {
-        const SPLASH_KEY = 'rs_pro_final_splash_seen_v1';
-        const stage = document.getElementById('splash-stage');
-        const bgLayer = document.getElementById('bg-tools-layer');
-        const brandTextEl = document.getElementById('brand-text');
-        const brandCursorEl = document.getElementById('brand-cursor');
-        const taglineEl = document.getElementById('brand-tagline');
-        const footerEl = document.getElementById('splash-footer');
+      // Clean Minimal Splash Screen Engine (no looping animations, 200ms ease-out state transitions)
+      (function initCleanSplash() {
         const splashScreen = document.getElementById('splash-screen');
-        if (!stage || !bgLayer) { UI.dismissSplash(); return; }
-
-        const STUDIO_TOOLS = [
-          { lbl: 'Crop',     svg: '<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.3"><path d="M14 6v28h28M6 14h28v28"/></svg>' },
-          { lbl: 'Pen Tool', svg: '<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M33 7l8 8-20 20-10 2 2-10L33 7z"/><path d="M28 12l8 8"/></svg>' },
-          { lbl: 'Brushes',  svg: '<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M36 8l4 4-16 16-4-4L36 8z"/><path d="M18 26c-4 1-7 4-7 8 0 2-2 4-4 4 3 3 9 3 13-1 3-3 3-7 2-9"/></svg>' },
-          { lbl: 'Timeline', svg: '<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="6" y="10" width="36" height="28" rx="4"/><path d="M12 19h14M18 26h18M14 33h10M24 10v28"/></svg>' },
-          { lbl: 'Layout',   svg: '<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="6" y="7" width="36" height="34" rx="4"/><path d="M6 17h36M20 17v24"/></svg>' },
-          { lbl: 'Drawing',  svg: '<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M8 34c4-14 10-14 13 0s9 10 13-4c2-7 5-9 7-6"/><circle cx="38" cy="12" r="4"/></svg>' },
-          { lbl: 'YouTube',  svg: '<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="5" y="11" width="38" height="26" rx="7"/><polygon points="20,18 32,24 20,30" fill="currentColor"/></svg>' },
-          { lbl: 'PDF',      svg: '<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 6h16l10 10v26H12V6z"/><path d="M28 6v10h10"/><text x="16" y="34" font-size="10" font-weight="800" fill="currentColor" stroke="none">PDF</text></svg>' },
-          { lbl: 'Image',    svg: '<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="6" y="9" width="36" height="30" rx="4"/><circle cx="16" cy="18" r="3"/><path d="M6 33l10-9 8 7 6-5 12 9"/></svg>' },
-          { lbl: 'PNG',      svg: '<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="7" y="7" width="34" height="34" rx="5"/><rect x="13" y="13" width="7" height="7" fill="currentColor" opacity="0.5"/><rect x="27" y="13" width="7" height="7" fill="currentColor" opacity="0.5"/><rect x="20" y="20" width="7" height="7" fill="currentColor" opacity="0.5"/><text x="14" y="37" font-size="9" font-weight="800" fill="currentColor" stroke="none">PNG</text></svg>' },
-          { lbl: 'Pan Tool', svg: '<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M18 24V12a2.5 2.5 0 0 1 5 0v9m0-11a2.5 2.5 0 0 1 5 0v11m0-9a2.5 2.5 0 0 1 5 0v12c0 8-5 13-12 13s-11-5-11-11v-7a2.5 2.5 0 0 1 5 0v3"/></svg>' },
-          { lbl: 'Zoom',     svg: '<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="21" cy="21" r="13"/><path d="M31 31l10 10M16 21h10M21 16v10"/></svg>' },
-          { lbl: 'Border',   svg: '<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.4"><rect x="7" y="7" width="34" height="34" rx="4" stroke-dasharray="6 4"/><rect x="14" y="14" width="20" height="20" rx="2"/></svg>' },
-          { lbl: 'View',     svg: '<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M4 24s7-12 20-12 20 12 20 12-7 12-20 12S4 24 4 24z"/><circle cx="24" cy="24" r="6"/></svg>' },
-          { lbl: 'Shapes',   svg: '<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.2"><polygon points="24,6 34,22 14,22"/><circle cx="15" cy="34" r="7"/><rect x="26" y="27" width="14" height="14" rx="2"/></svg>' },
-          { lbl: 'Charts',   svg: '<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M7 40h34"/><rect x="11" y="24" width="6" height="16" rx="1.5"/><rect x="21" y="14" width="6" height="26" rx="1.5"/><rect x="31" y="19" width="6" height="21" rx="1.5"/></svg>' },
-          { lbl: 'Forms',    svg: '<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="8" y="6" width="32" height="36" rx="4"/><path d="M14 17l3 3 5-5M25 18h9M14 29l3 3 5-5M25 30h9"/></svg>' },
-          { lbl: 'Layers',   svg: '<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.2"><polygon points="24,8 42,17 24,26 6,17"/><polyline points="6,24 24,33 42,24"/><polyline points="6,31 24,40 42,31"/></svg>' },
-          { lbl: 'Text',     svg: '<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M10 11h28M24 11v27M17 38h14"/></svg>' },
-          { lbl: 'Table',    svg: '<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="6" y="9" width="36" height="30" rx="4"/><path d="M6 19h36M6 29h36M18 19v20M30 19v20"/></svg>' },
-          { lbl: 'Colors',   svg: '<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M24 8C15 8 8 15 8 24s7 16 16 16c3 0 5-2 5-4 0-1-1-2-1-3 0-2 2-3 4-3h3c3 0 5-2 5-6 0-9-7-16-16-16z"/><circle cx="17" cy="20" r="2"/><circle cx="24" cy="15" r="2"/><circle cx="31" cy="20" r="2"/></svg>' },
-          { lbl: 'Sign',     svg: '<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M8 32c5-12 9-12 11 0 2 8 6-14 10-4 2 5 6-2 11 2"/><path d="M8 39h32"/></svg>' }
-        ];
-        const SLOTS = [
-          { x: 3,  y: 5,  sz: 30, op: 0.16, dur: 9.5,  del: -1.0 }, { x: 20, y: 3,  sz: 28, op: 0.14, dur: 11.2, del: -3.2 },
-          { x: 42, y: 4,  sz: 28, op: 0.12, dur: 10.4, del: -2.0 }, { x: 64, y: 4,  sz: 30, op: 0.14, dur: 9.8,  del: -4.1 },
-          { x: 84, y: 6,  sz: 32, op: 0.16, dur: 8.9,  del: -1.6 }, { x: 5,  y: 22, sz: 32, op: 0.15, dur: 10.6, del: -2.8 },
-          { x: 22, y: 18, sz: 26, op: 0.11, dur: 11.5, del: -0.5 }, { x: 74, y: 19, sz: 28, op: 0.12, dur: 10.2, del: -3.6 },
-          { x: 88, y: 25, sz: 30, op: 0.15, dur: 9.4,  del: -2.2 }, { x: 3,  y: 42, sz: 32, op: 0.15, dur: 10.8, del: -1.2 },
-          { x: 16, y: 38, sz: 26, op: 0.10, dur: 9.9,  del: -4.5 }, { x: 80, y: 43, sz: 30, op: 0.14, dur: 11.0, del: -2.9 },
-          { x: 4,  y: 62, sz: 32, op: 0.16, dur: 9.7,  del: -0.9 }, { x: 18, y: 60, sz: 26, op: 0.11, dur: 10.5, del: -3.1 },
-          { x: 76, y: 62, sz: 30, op: 0.14, dur: 9.6,  del: -1.8 }, { x: 88, y: 64, sz: 30, op: 0.15, dur: 10.9, del: -4.0 },
-          { x: 5,  y: 80, sz: 30, op: 0.15, dur: 11.3, del: -2.5 }, { x: 22, y: 82, sz: 28, op: 0.13, dur: 9.8,  del: -0.4 },
-          { x: 40, y: 84, sz: 26, op: 0.11, dur: 10.7, del: -3.3 }, { x: 58, y: 83, sz: 28, op: 0.12, dur: 9.5,  del: -1.5 },
-          { x: 74, y: 81, sz: 30, op: 0.14, dur: 10.3, del: -2.7 }, { x: 88, y: 82, sz: 30, op: 0.15, dur: 9.2,  del: -0.8 }
-        ];
-        bgLayer.innerHTML = SLOTS.map((p, i) => {
-          const t = STUDIO_TOOLS[i % STUDIO_TOOLS.length];
-          const r0 = (i % 2 === 0 ? -15 : 14), r1 = -r0, dx1 = (i % 3 === 0 ? 32 : -28), dy1 = (i % 2 === 0 ? -34 : 30);
-          return `<div class="bg-tool-item" style="left:${p.x}%;top:${p.y}%;--sz:${p.sz}px;--op:${p.op};--dur:${p.dur}s;--del:${p.del}s;--r0:${r0}deg;--r1:${r1}deg;--r2:${r0 - 10}deg;--r3:${r1 + 10}deg;--dx1:${dx1}px;--dy1:${dy1}px;--dx2:${-dx1 * 0.8}px;--dy2:${-dy1 * 0.8}px;--dx3:${dx1 * 0.5}px;--dy3:${-dy1 * 0.5}px;">${t.svg}<span class="bg-tool-lbl">${t.lbl}</span></div>`;
-        }).join('');
-
-        let timers = [], audioCtx = null;
-        const sched = (ms, fn) => timers.push(setTimeout(fn, ms));
-        const safeGetSeen = () => { try { return window.localStorage.getItem(SPLASH_KEY) === '1'; } catch (e) { return false; } };
-        const safeSetSeen = () => { try { window.localStorage.setItem(SPLASH_KEY, '1'); } catch (e) {} };
-        const playNote = (freq, startOffset, dur, vol, wave) => {
-          try {
-            if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
-            if (audioCtx.state === 'suspended') audioCtx.resume();
-            const now = audioCtx.currentTime + startOffset, osc = audioCtx.createOscillator(), gain = audioCtx.createGain();
-            osc.type = wave || 'triangle'; osc.frequency.setValueAtTime(freq, now);
-            gain.gain.setValueAtTime(0.0001, now); gain.gain.exponentialRampToValueAtTime(vol || 0.09, now + 0.03); gain.gain.exponentialRampToValueAtTime(0.0001, now + dur);
-            osc.connect(gain); gain.connect(audioCtx.destination); osc.start(now); osc.stop(now + dur + 0.02);
-          } catch (e) {}
-        };
-        const isFirst = !safeGetSeen();
-        const totalMs = isFirst ? 6500 : 3000;
-        stage.classList.add(isFirst ? 'anim-first' : 'anim-quick');
-        const notes = isFirst
-          ? [[392,0.68,0.28,0.08],[493.88,1.32,0.28,0.08],[587.33,1.95,0.30,0.09],[659.25,2.70,0.20,0.07],[783.99,3.05,0.22,0.07],[880,3.45,0.22,0.07],[1046.5,3.85,0.55,0.10],[783.99,4.35,0.35,0.06],[1046.5,4.70,0.90,0.09]]
-          : [[523.25,0.22,0.22,0.08],[659.25,0.52,0.22,0.08],[783.99,0.86,0.24,0.09],[1046.5,1.24,0.65,0.10]];
-        notes.forEach(([f, t, d, v]) => playNote(f, t, d, v, 'triangle'));
-
-        const titleStr = 'Report Studio', startWrite = isFirst ? 3950 : 1380, stepMs = isFirst ? 65 : 40;
-        sched(startWrite, () => {
-          brandCursorEl?.classList.add('active');
-          for (let i = 1; i <= titleStr.length; i++) {
-            sched((i - 1) * stepMs, () => { if (brandTextEl) brandTextEl.textContent = titleStr.slice(0, i); });
-          }
-          sched(titleStr.length * stepMs + 420, () => brandCursorEl?.classList.remove('active'));
+        const fill = document.getElementById('splash-progress-fill');
+        const stage = document.getElementById('splash-stage');
+        if (!splashScreen) return;
+        requestAnimationFrame(() => { if (fill) fill.style.width = '100%'; });
+        const finishTimer = setTimeout(() => {
+          if (stage) stage.classList.add('done');
+          UI.dismissSplash();
+        }, 2800);
+        splashScreen.addEventListener('click', () => { clearTimeout(finishTimer); UI.dismissSplash(); });
+        document.getElementById('skip-splash-btn')?.addEventListener('click', (e) => {
+          e.stopPropagation();
+          clearTimeout(finishTimer);
+          UI.dismissSplash();
         });
-        sched(isFirst ? 5050 : 2100, () => taglineEl?.classList.add('show'));
-        sched(isFirst ? 5350 : 2250, () => footerEl?.classList.add('show'));
-        sched(totalMs, () => { safeSetSeen(); stage.classList.add('done'); UI.dismissSplash(); });
-
-        document.addEventListener('pointerdown', () => {
-          if (audioCtx && audioCtx.state === 'suspended') audioCtx.resume().catch(() => {});
-        }, { passive: true, once: true });
-
-        if (splashScreen) splashScreen.addEventListener('click', () => { timers.forEach(clearTimeout); UI.dismissSplash(); });
-        document.getElementById('skip-splash-btn')?.addEventListener('click', (e) => { e.stopPropagation(); timers.forEach(clearTimeout); UI.dismissSplash(); });
       })();
       document.getElementById('header-back-btn').addEventListener('click', () => UI.switchScreen('dashboard'));
       document.getElementById('toast-undo-btn').addEventListener('click', () => { if (typeof UI.undoAction === 'function') { UI.undoAction(); UI.undoAction = null; } });
@@ -4770,8 +4542,8 @@ Date: 24/11/2026
       });
       const syncViewButtons = () => {
         const isGrid = state.viewMode !== 'list';
-        const act = 'px-2.5 py-1 rounded-lg bg-white text-indigo-600 shadow-sm text-xs font-bold flex items-center gap-1';
-        const inact = 'px-2.5 py-1 rounded-lg text-slate-500 text-xs font-bold flex items-center gap-1';
+        const act = 'px-2.5 py-1 rounded-[8px] bg-[#111827] text-white text-xs font-bold flex items-center gap-1';
+        const inact = 'px-2.5 py-1 rounded-[8px] text-slate-600 text-xs font-bold flex items-center gap-1';
         const bg = document.getElementById('btn-grid-view'), bl = document.getElementById('btn-list-view');
         const sg = document.getElementById('studio-btn-grid-view'), sl = document.getElementById('studio-btn-list-view');
         if (bg && bl) { bg.className = isGrid ? act : inact; bl.className = !isGrid ? act : inact; }
@@ -6187,8 +5959,8 @@ Date: 24/11/2026
 
       <!-- 2 Tabs: Custom Size vs All Presets -->
       <div class="grid grid-cols-2 gap-1.5 p-2 bg-slate-950/60 border-b border-slate-800 shrink-0 text-xs font-extrabold">
-        <button id="csize-tab-custom" type="button" class="py-2 rounded-xl bg-indigo-600 text-white">✦ Custom Width × Height</button>
-        <button id="csize-tab-presets" type="button" class="py-2 rounded-xl bg-slate-800 text-slate-300">📐 All 75+ Presets</button>
+        <button id="csize-tab-custom" type="button" class="py-2 rounded-xl bg-indigo-600 text-white">Custom Width × Height</button>
+        <button id="csize-tab-presets" type="button" class="py-2 rounded-xl bg-slate-800 text-slate-300"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="inline w-4 h-4 mr-1"><path d="M21.3 15.3a2.4 2.4 0 0 1 0 3.4l-2.6 2.6a2.4 2.4 0 0 1-3.4 0L2.7 8.7a2.41 2.41 0 0 1 0-3.4l2.6-2.6a2.41 2.41 0 0 1 3.4 0Z"/><path d="m14.5 12.5 2-2"/><path d="m11.5 9.5 2-2"/><path d="m8.5 6.5 2-2"/><path d="m17.5 15.5 2-2"/></svg>All 75+ Presets</button>
       </div>
 
       <!-- TAB 1: CUSTOM WIDTH / HEIGHT / UNIT -->

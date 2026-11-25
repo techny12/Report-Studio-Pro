@@ -7,15 +7,14 @@
   <style>
     :root {
       --spring: cubic-bezier(0.34, 1.56, 0.64, 1);
-      /* Clean, simple 2-stop violet-indigo gradient */
-      --bg-simple: linear-gradient(160deg, #160a2e 0%, #2b1354 100%);
-      --squircle-grad: linear-gradient(155deg, #6366f1 0%, #4338ca 44%, #2e2578 100%);
-      --title-grad: linear-gradient(180deg, #ffffff 18%, #f5d0fe 75%, #fdba74 100%);
-      --pro-grad: linear-gradient(135deg, #f472b6 0%, #fb923c 100%);
-      --accent-1: #f472b6;
-      --accent-2: #fb923c;
-      --tool-tint: #e9d5ff;
-      --ring-color: rgba(244, 114, 182, 0.42);
+      --bg-simple: linear-gradient(160deg, #08183f 0%, #123a91 55%, #071538 100%);
+      --squircle-grad: linear-gradient(155deg, #4f83ef 0%, #2455c2 60%, #173a8d 100%);
+      --title-grad: linear-gradient(180deg, #ffffff 18%, #c7edff 75%, #ffd166 100%);
+      --pro-grad: linear-gradient(135deg, #67d9f4 0%, #ffc44d 100%);
+      --accent-1: #67d9f4;
+      --accent-2: #ffc44d;
+      --tool-tint: #dbeafe;
+      --ring-color: rgba(103, 217, 244, 0.42);
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
@@ -25,7 +24,7 @@
       height: 100%;
       overflow: hidden;
       font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-      background: #160a2e;
+      background: #08183f;
       color: #ffffff;
     }
 
@@ -136,6 +135,25 @@
       background: radial-gradient(ellipse at center, rgba(6, 2, 18, 0.72) 0%, transparent 72%);
       filter: blur(6px);
       opacity: 0;
+    }
+    .logo-squircle {
+      background: transparent;
+      border-radius: 0;
+      box-shadow: none;
+    }
+    .logo-squircle .squircle-glaze,
+    .logo-squircle .iso-rig {
+      display: none;
+    }
+    .brand-logo-image {
+      position: relative;
+      z-index: 1;
+      display: block;
+      width: 204px;
+      height: 204px;
+      object-fit: contain;
+      border-radius: 48px;
+      filter: drop-shadow(0 18px 26px rgba(2, 8, 24, 0.42));
     }
 
     .logo-squircle {
@@ -284,11 +302,11 @@
       font-weight: 900;
       letter-spacing: 1px;
       text-transform: uppercase;
-      color: #160a2e;
+      color: #08183f;
       background: var(--pro-grad);
       padding: 5px 11px;
       border-radius: 10px;
-      box-shadow: 0 8px 20px rgba(244, 114, 182, 0.42), inset 0 1px 2px rgba(255, 255, 255, 0.7);
+      box-shadow: 0 8px 20px rgba(103, 217, 244, 0.42), inset 0 1px 2px rgba(255, 255, 255, 0.7);
       opacity: 0;
       transform: scale(0.2) rotate(-18deg);
     }
@@ -330,7 +348,7 @@
       font-weight: 600;
       letter-spacing: 1.6px;
       text-transform: uppercase;
-      color: rgba(243, 232, 255, 0.84);
+      color: rgba(219, 234, 254, 0.84);
       opacity: 0;
       transform: translateY(10px);
       transition: opacity 0.65s ease, transform 0.65s var(--spring);
@@ -495,28 +513,15 @@
 
         <div class="sparkles" aria-hidden="true">
           <div class="spark star" style="top:14%; left:12%; background:#fbbf24; --tx:-38px; --ty:-34px;"></div>
-          <div class="spark"      style="top:10%; right:14%; background:#f472b6; --tx:36px; --ty:-36px;"></div>
-          <div class="spark star" style="bottom:18%; left:8%; background:#fb923c; --tx:-40px; --ty:30px;"></div>
+          <div class="spark"      style="top:10%; right:14%; background:#67d9f4; --tx:36px; --ty:-36px;"></div>
+          <div class="spark star" style="bottom:18%; left:8%; background:#ffc44d; --tx:-40px; --ty:30px;"></div>
           <div class="spark"      style="bottom:14%; right:10%; background:#ffffff; --tx:40px; --ty:32px;"></div>
-          <div class="spark star" style="top:48%; left:0%; background:#67e8f9; --tx:-46px; --ty:-4px;"></div>
-          <div class="spark"      style="top:46%; right:0%; background:#fcd34d; --tx:46px; --ty:4px;"></div>
+          <div class="spark star" style="top:48%; left:0%; background:#67d9f4; --tx:-46px; --ty:-4px;"></div>
+          <div class="spark"      style="top:46%; right:0%; background:#ffc44d; --tx:46px; --ty:4px;"></div>
         </div>
 
         <div class="logo-squircle">
-          <div class="squircle-glaze"></div>
-          <div class="iso-rig">
-            <div class="slab slab-amber"></div>
-            <div class="slab slab-cyan"></div>
-            <div class="slab slab-white">
-              <div class="ui-el el-navy-bar"></div>
-              <div class="ui-el el-blue-card">
-                <div class="card-line l1"></div>
-                <div class="card-line l2"></div>
-              </div>
-              <div class="ui-el el-sky-tile"></div>
-              <div class="ui-el el-coral-pill"></div>
-            </div>
-          </div>
+          <img class="brand-logo-image" src="assets/report-studio-pro-logo.png" alt="Report Studio Pro logo">
         </div>
       </div>
 
@@ -531,8 +536,8 @@
         <svg class="auto-underline" viewBox="0 0 245 12" aria-hidden="true">
           <defs>
             <linearGradient id="uGrad" x1="0%" y1="0%" x2="100%" y2="0%">
-              <stop offset="0%" stop-color="#f472b6"/>
-              <stop offset="55%" stop-color="#fb923c"/>
+              <stop offset="0%" stop-color="#67d9f4"/>
+              <stop offset="55%" stop-color="#ffc44d"/>
               <stop offset="100%" stop-color="#fcd34d"/>
             </linearGradient>
           </defs>
@@ -722,8 +727,7 @@
 
         sched(totalMs, () => {
           safeSetSeen();
-          // Uncomment in your mobile app to auto-fade splash into your main dashboard:
-          // stage.classList.add('done');
+          stage.classList.add('done');
         });
       }
 

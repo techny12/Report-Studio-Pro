@@ -12,8 +12,8 @@ class MainActivity : BridgeActivity() {
         setTheme(R.style.AppTheme_NoActionBar)
         super.onCreate(savedInstanceState)
         try {
-            window.statusBarColor = 0xFF070B14.toInt()
-            window.navigationBarColor = 0xFF070B14.toInt()
+            window.statusBarColor = 0xFF08183F.toInt()
+            window.navigationBarColor = 0xFF08183F.toInt()
         } catch (_: Exception) {
         }
         try {
