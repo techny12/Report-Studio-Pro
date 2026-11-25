@@ -24,6 +24,21 @@
 
         </activity>
 
+        <activity android:name="com.customreport.settingspages.SettingsActivity" android:exported="false" android:theme="@style/AppTheme.NoActionBar" />
+        <activity android:name="com.customreport.settingspages.LanguageActivity" android:exported="false" android:theme="@style/AppTheme.NoActionBar" />
+        <activity android:name="com.customreport.settingspages.AboutUsActivity" android:exported="false" android:theme="@style/AppTheme.NoActionBar" />
+        <activity android:name="com.customreport.settingspages.BackupActivity" android:exported="false" android:theme="@style/AppTheme.NoActionBar" />
+        <activity android:name="com.customreport.settingspages.UsageGuideActivity" android:exported="false" android:theme="@style/AppTheme.NoActionBar" />
+        <activity android:name="com.customreport.settingspages.UserGuideActivity" android:exported="false" android:theme="@style/AppTheme.NoActionBar" />
+        <activity android:name="com.customreport.settingspages.SecurityInfoActivity" android:exported="false" android:theme="@style/AppTheme.NoActionBar" />
+        <activity android:name="com.customreport.settingspages.DataSecurityActivity" android:exported="false" android:theme="@style/AppTheme.NoActionBar" />
+        <activity android:name="com.customreport.settingspages.PrivacyPolicyActivity" android:exported="false" android:theme="@style/AppTheme.NoActionBar" />
+        <activity android:name="com.customreport.settingspages.TermsOfServiceActivity" android:exported="false" android:theme="@style/AppTheme.NoActionBar" />
+        <activity android:name="com.customreport.settingspages.RatingActivity" android:exported="false" android:theme="@style/AppTheme.NoActionBar" />
+        <activity android:name="com.customreport.settingspages.OwnershipActivity" android:exported="false" android:theme="@style/AppTheme.NoActionBar" />
+        <activity android:name="com.customreport.settingspages.ContactActivity" android:exported="false" android:theme="@style/AppTheme.NoActionBar" />
+        <activity android:name="com.customreport.settingspages.FeedbackActivity" android:exported="false" android:theme="@style/AppTheme.NoActionBar" />
+
         <provider
             android:name="androidx.core.content.FileProvider"
             android:authorities="${applicationId}.fileprovider"
