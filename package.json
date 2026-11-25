@@ -1,0 +1,27 @@
+{
+  "name": "report-studio-pro",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Custom Report Generator — Pro Studio v5 (Web, Android, Desktop)",
+  "scripts": {
+    "dev": "vite --port 5173 --host",
+    "build": "vite build",
+    "preview": "vite preview",
+    "test": "playwright test --reporter=line",
+    "test:headed": "playwright test --headed",
+    "desktop": "electron electron-main.js",
+    "android:copy": "cap copy android",
+    "android:build": "cd android && gradlew assembleDebug",
+    "android:run": "call build_and_install.bat"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.65.1",
+    "electron": "^45.4.1",
+    "vite": "^8.3.6"
+  },
+  "dependencies": {
+    "@capacitor/android": "^8.6.2",
+    "@capacitor/cli": "^8.6.2",
+    "@capacitor/core": "^8.6.2"
+  }
+}

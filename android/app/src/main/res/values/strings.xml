@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">Report Studio Pro</string>
+    <string name="title_activity_main">Report Studio Pro</string>
+    <string name="package_name">com.customreport.generator</string>
+    <string name="custom_url_scheme">com.customreport.generator</string>
+</resources>

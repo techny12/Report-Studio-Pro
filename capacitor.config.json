@@ -1,0 +1,13 @@
+{
+  "appId": "com.customreport.generator",
+  "appName": "Report Studio Pro",
+  "webDir": "www",
+  "plugins": {
+    "SplashScreen": {
+      "launchShowDuration": 0,
+      "launchAutoHide": true,
+      "backgroundColor": "#070b14",
+      "showSpinner": false
+    }
+  }
+}
