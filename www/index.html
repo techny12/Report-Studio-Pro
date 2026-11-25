@@ -142,7 +142,7 @@
     @keyframes auraSpin { 0% { transform: rotate(0deg) scale(1); } 50% { transform: rotate(180deg) scale(1.08); } 100% { transform: rotate(360deg) scale(1); } }
     
     .splash-logo { animation: floatPulse 2.4s ease-in-out infinite; }
-    .splash-progress { animation: splashProgress 2.8s cubic-bezier(0.4, 0, 0.2, 1) forwards; }
+    .splash-progress { animation: splashProgress 4.2s cubic-bezier(0.4, 0, 0.2, 1) forwards; }
     .splash-bar-1 { animation: barGrow1 1.8s ease-in-out infinite; transform-origin: 25px 57px; }
     .splash-bar-2 { animation: barGrow2 2.1s ease-in-out infinite; transform-origin: 34px 57px; }
     .splash-bar-3 { animation: barGrow3 1.6s ease-in-out infinite; transform-origin: 43px 57px; }
@@ -444,98 +444,43 @@
 <body>
   <div id="app" class="app-shell wide-mode" data-platform="mobile">
 
-    <!-- ==================== 1. SPLASH SCREEN (MODERN ANIMATED REPORT LOGO) ==================== -->
-    <div id="splash-screen" class="fixed inset-0 z-50 flex flex-col items-center justify-center bg-gradient-to-br from-[#070b14] via-[#0f172a] to-[#1e1b4b] text-white px-6 text-center transition-opacity duration-700 select-none overflow-hidden" data-dismissed="0">
-      <!-- Ambient Glow Behind Logo -->
-      <div class="absolute w-72 h-72 rounded-full bg-indigo-600/20 blur-3xl splash-aura pointer-events-none"></div>
-      <div class="absolute w-48 h-48 rounded-full bg-cyan-500/15 blur-2xl pointer-events-none"></div>
-
-      <!-- Modern Animated Report Emblem -->
-      <div class="relative splash-logo w-28 h-28 rounded-3xl bg-slate-900/80 backdrop-blur-xl border border-white/20 flex items-center justify-center shadow-[0_12px_40px_rgba(79,70,229,0.35)] mb-6">
-        <svg class="w-20 h-20" viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg">
-          <defs>
-            <linearGradient id="sheetGrad" x1="16" y1="12" x2="64" y2="68" gradientUnits="userSpaceOnUse">
-              <stop stop-color="#ffffff" stop-opacity="0.18" />
-              <stop stop-color="#ffffff" stop-opacity="0.05" />
-            </linearGradient>
-            <linearGradient id="bar1Grad" x1="25" y1="36" x2="25" y2="58" gradientUnits="userSpaceOnUse">
-              <stop stop-color="#38bdf8" />
-              <stop stop-color="#0284c7" />
-            </linearGradient>
-            <linearGradient id="bar2Grad" x1="34" y1="26" x2="34" y2="58" gradientUnits="userSpaceOnUse">
-              <stop stop-color="#818cf8" />
-              <stop stop-color="#4f46e5" />
-            </linearGradient>
-            <linearGradient id="bar3Grad" x1="43" y1="18" x2="43" y2="58" gradientUnits="userSpaceOnUse">
-              <stop stop-color="#34d399" />
-              <stop stop-color="#059669" />
-            </linearGradient>
-            <linearGradient id="bar4Grad" x1="52" y1="30" x2="52" y2="58" gradientUnits="userSpaceOnUse">
-              <stop stop-color="#fbbf24" />
-              <stop stop-color="#d97706" />
-            </linearGradient>
-            <linearGradient id="lineGrad" x1="22" y1="46" x2="56" y2="20" gradientUnits="userSpaceOnUse">
-              <stop stop-color="#38bdf8" />
-              <stop stop-color="#a855f7" />
-              <stop stop-color="#34d399" />
-            </linearGradient>
-            <filter id="glowFilter" x="-20%" y="-20%" width="140%" height="140%">
-              <feGaussianBlur stdDeviation="2" result="blur" />
-              <feComposite in="SourceGraphic" in2="blur" operator="over" />
-            </filter>
-          </defs>
-
-          <!-- Outer Sheet Background -->
-          <rect x="16" y="12" width="48" height="56" rx="10" fill="url(#sheetGrad)" stroke="rgba(255,255,255,0.25)" stroke-width="1.5" />
-
-          <!-- Folded Corner Effect -->
-          <path d="M52 12 H58 C61.3137 12 64 14.6863 64 18 V24 H56 C53.7909 24 52 22.2091 52 20 V12 Z" fill="rgba(255,255,255,0.12)" stroke="rgba(255,255,255,0.25)" stroke-width="1" />
-
-          <!-- Report Header Bars -->
-          <rect x="23" y="20" width="16" height="2.5" rx="1.25" fill="#94a3b8" />
-          <rect x="23" y="25" width="22" height="2" rx="1" fill="#64748b" opacity="0.7" />
-
-          <!-- Animated Vertical Chart Bars -->
-          <rect class="splash-bar-1" x="23" y="38" width="5.5" height="19" rx="2.5" fill="url(#bar1Grad)" />
-          <rect class="splash-bar-2" x="32" y="28" width="5.5" height="29" rx="2.5" fill="url(#bar2Grad)" />
-          <rect class="splash-bar-3" x="41" y="20" width="5.5" height="37" rx="2.5" fill="url(#bar3Grad)" />
-          <rect class="splash-bar-1" x="50" y="32" width="5.5" height="25" rx="2.5" fill="url(#bar4Grad)" />
-
-          <!-- Baseline -->
-          <line x1="21" y1="58" x2="58" y2="58" stroke="rgba(255,255,255,0.2)" stroke-width="1.5" stroke-linecap="round" />
-
-          <!-- Dynamic Trendline -->
-          <path d="M25 43 Q 34 32, 43 23 T 54 28" fill="none" stroke="url(#lineGrad)" stroke-width="2" stroke-linecap="round" filter="url(#glowFilter)" />
-          
-          <!-- Sparkle Node on Trendline -->
-          <circle class="splash-sparkle" cx="43" cy="23" r="3" fill="#ffffff" filter="drop-shadow(0 0 4px #34d399)" />
+    <!-- ==================== 1. SPLASH SCREEN (CLEAN MINIMAL UI) ==================== -->
+    <div id="splash-screen" class="fixed inset-0 z-50 flex flex-col items-center justify-center bg-slate-50 text-slate-900 px-6 text-center transition-opacity duration-700 select-none overflow-hidden" data-dismissed="0">
+      <div class="w-20 h-20 rounded-3xl bg-indigo-600 text-white flex items-center justify-center shadow-lg shadow-indigo-600/25 mb-5">
+        <svg viewBox="0 0 64 64" class="w-11 h-11" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect x="12" y="8" width="40" height="48" rx="8" fill="white" fill-opacity="0.16" stroke="white" stroke-width="2.5"/>
+          <rect x="20" y="18" width="16" height="3" rx="1.5" fill="white"/>
+          <rect x="20" y="25" width="24" height="2.5" rx="1.25" fill="white" fill-opacity="0.75"/>
+          <rect x="20" y="38" width="5" height="10" rx="2" fill="#A5B4FC"/>
+          <rect x="29" y="32" width="5" height="16" rx="2" fill="#FFFFFF"/>
+          <rect x="38" y="35" width="5" height="13" rx="2" fill="#6EE7B7"/>
         </svg>
       </div>
 
-      <!-- App Branding -->
-      <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight mb-1 bg-gradient-to-r from-white via-slate-100 to-indigo-200 bg-clip-text text-transparent">Report Studio Pro</h1>
-      <p class="text-xs sm:text-sm text-indigo-200/80 font-medium mb-7 tracking-wide">Dynamic Forms • Vector Canvas • Instant Reports</p>
+      <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight text-slate-900 mb-1">Report Studio Pro</h1>
+      <p class="text-xs sm:text-sm text-slate-500 font-medium mb-7">Custom Forms • Instant Reports</p>
 
-      <!-- Progress Bar -->
-      <div class="w-60 h-1.5 bg-slate-800/90 border border-white/10 rounded-full overflow-hidden mb-3.5 shadow-inner">
-        <div class="splash-progress h-full bg-gradient-to-r from-sky-400 via-indigo-500 to-emerald-400 rounded-full"></div>
+      <div class="w-56 h-1.5 bg-slate-200 rounded-full overflow-hidden mb-3">
+        <div class="splash-progress h-full bg-indigo-600 rounded-full"></div>
       </div>
 
-      <!-- Phased Status Text -->
-      <span id="splash-status-text" class="text-xs text-slate-300 font-semibold tracking-wider uppercase">Initializing Workspace...</span>
+      <span id="splash-status-text" class="text-[11px] text-slate-500 font-semibold tracking-wide uppercase">Initializing Workspace...</span>
 
-      <!-- Skip Button -->
-      <button id="skip-splash-btn" type="button" class="mt-7 px-5 py-2 rounded-full bg-white/10 hover:bg-white/20 active:scale-95 border border-white/15 text-xs font-semibold text-slate-200 backdrop-blur-sm transition">Tap anywhere or Skip</button>
+      <button id="skip-splash-btn" type="button" class="mt-7 px-5 py-2 rounded-full bg-white hover:bg-slate-100 active:scale-95 border border-slate-200 text-xs font-semibold text-slate-600 shadow-sm transition">Continue</button>
+
+      <div class="absolute bottom-8 left-0 right-0 text-center">
+        <span class="text-xs font-bold text-slate-400 tracking-wide">powered By - AmoSchools.com</span>
+      </div>
     </div>
 
     <!-- ==================== 2. TOP HEADER ==================== -->
-    <header id="app-header" class="sticky top-0 z-30 bg-white surface-card border-b border-slate-200 px-3 sm:px-4 py-2 flex items-center justify-between shadow-sm hidden">
+    <header id="app-header" class="sticky top-0 z-30 bg-white surface-card border-b border-slate-200 px-3 sm:px-4 py-2.5 flex items-center justify-between shadow-sm hidden">
       <div class="flex items-center gap-2.5 min-w-0">
         <button id="header-back-btn" type="button" class="p-1.5 -ml-1 rounded-xl hover:bg-slate-100 transition" aria-label="Back"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="arrow-left" class="lucide lucide-arrow-left w-5 h-5"><path d="m12 19-7-7 7-7"></path><path d="M19 12H5"></path></svg></button>
-        <div id="header-brand-icon" class="w-9 h-9 rounded-2xl bg-indigo-600 text-white flex items-center justify-center shrink-0 shadow-sm hidden"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="clipboard-list" class="lucide lucide-clipboard-list w-5 h-5"><rect width="8" height="4" x="8" y="2" rx="1" ry="1"></rect><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"></path><path d="M12 11h4"></path><path d="M12 16h4"></path><path d="M8 11h.01"></path><path d="M8 16h.01"></path></svg></div>
+        <button id="header-brand-icon" type="button" class="w-9 h-9 rounded-2xl bg-indigo-600 text-white flex items-center justify-center shrink-0 shadow-sm hidden cursor-pointer hover:bg-indigo-700 active:scale-95 transition" title="App Info &amp; Settings" aria-label="App Info &amp; Settings"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="clipboard-list" class="lucide lucide-clipboard-list w-5 h-5"><rect width="8" height="4" x="8" y="2" rx="1" ry="1"></rect><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"></path><path d="M12 11h4"></path><path d="M12 16h4"></path><path d="M8 11h.01"></path><path d="M8 16h.01"></path></svg></button>
         <div class="min-w-0">
-          <h2 id="header-title" class="text-sm font-extrabold truncate leading-tight">Report Studio v6</h2>
-          <p id="header-subtitle" class="text-[11px] text-slate-500 truncate">Mobile Editor</p>
+          <h2 id="header-title" class="text-sm font-extrabold truncate leading-tight">Report Studio Pro</h2>
+          <p id="header-subtitle" class="text-[11px] text-slate-500 truncate">powered By - AmoSchools.com</p>
         </div>
         <nav id="desktop-web-nav" class="hidden">
           <button id="web-nav-forms" type="button" class="px-3 py-1.5 rounded-lg text-slate-600 hover:text-slate-900 font-bold text-xs transition">Custom Forms</button>
@@ -543,18 +488,9 @@
           <button id="web-nav-studio" type="button" class="px-3 py-1.5 rounded-lg bg-white text-indigo-700 font-bold text-xs shadow-sm transition">Report Studio</button>
         </nav>
       </div>
-      <div class="flex items-center gap-1.5 shrink-0">
+      <div class="flex items-center gap-2 shrink-0">
         <span id="autosave-badge" class="hidden text-[11px] font-bold px-2.5 py-1 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200">Saved</span>
-        <span id="storage-usage-badge" class="hidden sm:inline-block text-[11px] font-semibold px-2 py-1 rounded-full bg-slate-100 surface-muted" title="LocalStorage Usage">1 KB</span>
-        <button id="btn-backup-all" type="button" class="px-2 py-1.5 rounded-xl bg-emerald-50 text-emerald-700 hover:bg-emerald-100 text-[11px] font-bold flex items-center gap-1" title="Download Full Backup JSON"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="download" class="lucide lucide-download w-3.5 h-3.5"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" x2="12" y1="15" y2="3"></line></svg></button>
-        <label class="px-2 py-1.5 rounded-xl bg-blue-50 text-blue-700 hover:bg-blue-100 text-[11px] font-bold flex items-center gap-1 cursor-pointer" title="Restore Backup JSON"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="upload" class="lucide lucide-upload w-3.5 h-3.5"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="17 8 12 3 7 8"></polyline><line x1="12" x2="12" y1="3" y2="15"></line></svg><input id="restore-all-input" type="file" accept=".json" class="hidden"></label>
-        
-        <button id="btn-dark-mode" type="button" class="p-1.5 rounded-xl text-slate-500 hover:bg-slate-100" title="Toggle Dark Mode"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="moon" class="lucide lucide-moon w-4 h-4"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path></svg></button>
-        <button id="btn-shortcuts-help" type="button" class="p-1.5 rounded-xl text-slate-500 hover:bg-slate-100" title="Keyboard Shortcuts (?)"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="keyboard" class="lucide lucide-keyboard w-4 h-4"><path d="M10 8h.01"></path><path d="M12 12h.01"></path><path d="M14 8h.01"></path><path d="M16 12h.01"></path><path d="M18 8h.01"></path><path d="M6 8h.01"></path><path d="M7 16h10"></path><path d="M8 12h.01"></path><rect width="20" height="16" x="2" y="4" rx="2"></rect></svg></button>
-        <div id="view-toggle-group" class="flex items-center bg-slate-100 surface-muted p-1 rounded-xl border border-slate-200 hidden">
-          <button id="btn-grid-view" type="button" class="p-1.5 rounded-lg bg-white text-indigo-600 shadow-sm" title="Grid View" aria-label="Grid View"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="layout-grid" class="lucide lucide-layout-grid w-4 h-4"><rect width="7" height="7" x="3" y="3" rx="1"></rect><rect width="7" height="7" x="14" y="3" rx="1"></rect><rect width="7" height="7" x="14" y="14" rx="1"></rect><rect width="7" height="7" x="3" y="14" rx="1"></rect></svg></button>
-          <button id="btn-list-view" type="button" class="p-1.5 rounded-lg text-slate-500" title="List View" aria-label="List View"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="list" class="lucide lucide-list w-4 h-4"><path d="M3 12h.01"></path><path d="M3 18h.01"></path><path d="M3 6h.01"></path><path d="M8 12h13"></path><path d="M8 18h13"></path><path d="M8 6h13"></path></svg></button>
-        </div>
+        <button id="btn-open-settings" type="button" class="p-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 active:scale-95 transition" title="Settings &amp; App Info" aria-label="Settings"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-4 h-4"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"></path><circle cx="12" cy="12" r="3"></circle></svg></button>
       </div>
     </header>
 
@@ -602,6 +538,14 @@
             <div id="form-gallery-row" class="flex gap-2 overflow-x-auto h-scroll pb-1"><button type="button" data-gallery-idx="0" class="px-3.5 py-2 rounded-xl bg-white surface-card border border-slate-200 hover:border-indigo-400 text-xs font-bold shrink-0 shadow-sm flex items-center gap-1.5"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="plus-circle" class="lucide lucide-plus-circle w-3.5 h-3.5 text-indigo-600"><circle cx="12" cy="12" r="10"></circle><path d="M8 12h8"></path><path d="M12 8v8"></path></svg>Daily Inspection</button><button type="button" data-gallery-idx="1" class="px-3.5 py-2 rounded-xl bg-white surface-card border border-slate-200 hover:border-indigo-400 text-xs font-bold shrink-0 shadow-sm flex items-center gap-1.5"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="plus-circle" class="lucide lucide-plus-circle w-3.5 h-3.5 text-indigo-600"><circle cx="12" cy="12" r="10"></circle><path d="M8 12h8"></path><path d="M12 8v8"></path></svg>Lab Reading</button><button type="button" data-gallery-idx="2" class="px-3.5 py-2 rounded-xl bg-white surface-card border border-slate-200 hover:border-indigo-400 text-xs font-bold shrink-0 shadow-sm flex items-center gap-1.5"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="plus-circle" class="lucide lucide-plus-circle w-3.5 h-3.5 text-indigo-600"><circle cx="12" cy="12" r="10"></circle><path d="M8 12h8"></path><path d="M12 8v8"></path></svg>Attendance</button><button type="button" data-gallery-idx="3" class="px-3.5 py-2 rounded-xl bg-white surface-card border border-slate-200 hover:border-indigo-400 text-xs font-bold shrink-0 shadow-sm flex items-center gap-1.5"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="plus-circle" class="lucide lucide-plus-circle w-3.5 h-3.5 text-indigo-600"><circle cx="12" cy="12" r="10"></circle><path d="M8 12h8"></path><path d="M12 8v8"></path></svg>Sales Visit</button></div>
           </div>
 
+          <div class="flex items-center justify-between pt-1">
+            <span class="text-xs font-extrabold text-slate-500 uppercase tracking-wider">Your Forms</span>
+            <div id="view-toggle-group" class="flex items-center bg-slate-100 surface-muted p-1 rounded-xl border border-slate-200">
+              <button id="btn-grid-view" type="button" class="px-2.5 py-1 rounded-lg bg-white text-indigo-600 shadow-sm text-xs font-bold flex items-center gap-1" title="Grid View" aria-label="Grid View"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-3.5 h-3.5"><rect width="7" height="7" x="3" y="3" rx="1"></rect><rect width="7" height="7" x="14" y="3" rx="1"></rect><rect width="7" height="7" x="14" y="14" rx="1"></rect><rect width="7" height="7" x="3" y="14" rx="1"></rect></svg><span>Grid</span></button>
+              <button id="btn-list-view" type="button" class="px-2.5 py-1 rounded-lg text-slate-500 text-xs font-bold flex items-center gap-1" title="Card View" aria-label="List View"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-3.5 h-3.5"><path d="M3 12h.01"></path><path d="M3 18h.01"></path><path d="M3 6h.01"></path><path d="M8 12h13"></path><path d="M8 18h13"></path><path d="M8 6h13"></path></svg><span>Cards</span></button>
+            </div>
+          </div>
+
           <div id="forms-empty-state" class="flex-col items-center justify-center text-center py-12 px-6 bg-white surface-card rounded-2xl border border-slate-200 flex">
             <div class="w-16 h-16 rounded-2xl bg-indigo-50 text-indigo-600 flex items-center justify-center mb-3"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="file-plus-2" class="lucide lucide-file-plus-2 w-8 h-8"><path d="M4 22h14a2 2 0 0 0 2-2V7l-5-5H6a2 2 0 0 0-2 2v4"></path><path d="M14 2v4a2 2 0 0 0 2 2h4"></path><path d="M3 15h6"></path><path d="M6 12v6"></path></svg></div>
             <h3 class="text-base font-bold mb-1">No Custom Forms Yet</h3>
@@ -640,7 +584,13 @@
         </div>
 
         <div>
-          <h4 class="text-xs font-extrabold text-slate-500 uppercase tracking-wider mb-2">Your Saved Studio Templates</h4>
+          <div class="flex items-center justify-between mb-2">
+            <h4 class="text-xs font-extrabold text-slate-500 uppercase tracking-wider">Your Saved Studio Templates</h4>
+            <div id="studio-view-toggle-group" class="flex items-center bg-slate-100 surface-muted p-1 rounded-xl border border-slate-200">
+              <button id="studio-btn-grid-view" type="button" class="px-2.5 py-1 rounded-lg bg-white text-indigo-600 shadow-sm text-xs font-bold flex items-center gap-1" title="Grid View">Grid</button>
+              <button id="studio-btn-list-view" type="button" class="px-2.5 py-1 rounded-lg text-slate-500 text-xs font-bold flex items-center gap-1" title="Card View">Cards</button>
+            </div>
+          </div>
           <div id="custom-reports-empty" class="flex-col items-center justify-center text-center py-10 px-6 bg-white surface-card rounded-2xl border border-slate-200 flex">
             <div class="w-16 h-16 rounded-2xl bg-blue-50 text-blue-600 flex items-center justify-center mb-3"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="wand-2" class="lucide lucide-wand-2 w-8 h-8"><path d="m21.64 3.64-1.28-1.28a1.21 1.21 0 0 0-1.72 0L2.36 18.64a1.21 1.21 0 0 0 0 1.72l1.28 1.28a1.2 1.2 0 0 0 1.72 0L21.64 5.36a1.2 1.2 0 0 0 0-1.72"></path><path d="m14 7 3 3"></path><path d="M5 6v4"></path><path d="M19 14v4"></path><path d="M10 2v2"></path><path d="M7 8H3"></path><path d="M21 16h-4"></path><path d="M11 3H9"></path></svg></div>
             <h3 class="text-base font-bold mb-1">No Saved Studio Templates Yet</h3>
@@ -1944,7 +1894,10 @@ Date: 24/11/2026
             <div class="flex flex-col justify-end"><label class="px-3 py-2.5 rounded-xl border border-dashed border-indigo-400 bg-indigo-50 text-indigo-700 text-xs font-bold text-center cursor-pointer hover:bg-indigo-100">Import CSV / JSON<input id="setup-import-file" type="file" accept=".csv,.json" class="hidden"></label></div>
           </div>
           <div class="grid grid-cols-2 gap-3">
-            <div><label class="block text-xs font-bold uppercase mb-1.5">2. Paper Size</label><select id="setup-size-select" class="w-full px-3 py-3 rounded-xl border border-slate-300 text-sm font-semibold bg-white"><optgroup label="MS Word & MS Excel Documents (Default: A4)">
+            <div><label class="block text-xs font-bold uppercase mb-1.5">2. Paper Size</label><select id="setup-size-select" class="w-full px-3 py-3 rounded-xl border border-slate-300 text-sm font-semibold bg-white"><optgroup label="Custom Dimension">
+  <option value="custom">✦ Custom Size (Width × Height + Unit)...</option>
+</optgroup>
+<optgroup label="MS Word & MS Excel Documents (Default: A4)">
   <option value="a4" selected>A4 (210×297 mm)</option>
   <option value="a0">A0 (841×1189 mm)</option>
   <option value="a1">A1 (594×841 mm)</option>
@@ -2033,10 +1986,8 @@ Date: 24/11/2026
   <option value="mobwall">Mobile Wallpaper (1080×2400)</option>
   <option value="hdwall">Desktop HD (1920×1080)</option>
 </optgroup>
-<optgroup label="Custom Dimension">
-  <option value="custom">✦ Custom Size (Width × Height + Unit)...</option>
 </optgroup></select></div>
-            <div><label class="block text-xs font-bold uppercase mb-1.5">3. Orientation</label><select id="setup-orient-select" class="w-full px-3 py-3 rounded-xl border border-slate-300 text-sm font-semibold bg-white"><option value="portrait">Portrait</option><option value="landscape">Landscape</option></select></div>
+            <div id="setup-orient-wrap"><label class="block text-xs font-bold uppercase mb-1.5">3. Orientation</label><select id="setup-orient-select" class="w-full px-3 py-3 rounded-xl border border-slate-300 text-sm font-semibold bg-white"><option value="portrait">Portrait</option><option value="landscape">Landscape</option></select></div>
           </div>
                     <div id="setup-custom-size-row" class="hidden grid grid-cols-3 gap-2 p-3 rounded-2xl bg-indigo-50 border border-indigo-200">
             <label class="block text-[11px] font-bold text-indigo-900">Width <input id="setup-csize-w" type="number" step="any" min="1" value="1080" class="w-full mt-1 px-2 py-1.5 rounded-lg bg-white border border-indigo-300 text-slate-900 text-xs font-mono" /></label>
@@ -2619,7 +2570,7 @@ Date: 24/11/2026
         document.getElementById('app-header').classList.toggle('hidden', screen === 'designer');
         document.getElementById({ dashboard: 'dashboard-view', builder: 'builder-view', entry: 'entry-view', designer: 'report-designer-view' }[screen]).classList.remove('hidden');
         const backBtn = document.getElementById('header-back-btn'), brandIcon = document.getElementById('header-brand-icon'), vt = document.getElementById('view-toggle-group'), t = document.getElementById('header-title'), sub = document.getElementById('header-subtitle');
-        if (screen === 'dashboard') { backBtn.classList.add('hidden'); brandIcon.classList.remove('hidden'); vt.classList.toggle('hidden', !(state.bottomMode === 'form' && state.activeTab === 'forms')); t.textContent = 'Custom Report Generator'; sub.textContent = state.bottomMode === 'form' ? 'Forms & History' : 'Report Studio v6 Templates'; this.renderDashboard(); }
+        if (screen === 'dashboard') { backBtn.classList.add('hidden'); brandIcon.classList.remove('hidden'); if (vt) vt.classList.toggle('hidden', !(state.bottomMode === 'form' && state.activeTab === 'forms')); t.textContent = 'Report Studio Pro'; sub.textContent = 'powered By - AmoSchools.com'; this.renderDashboard(); }
         else if (screen === 'builder') { backBtn.classList.remove('hidden'); brandIcon.classList.add('hidden'); vt.classList.add('hidden'); t.textContent = state.editingFormId ? 'Edit Custom Form' : 'Create Custom Form'; sub.textContent = 'Identity • Value • Suffix • Prefix'; }
         else if (screen === 'entry') { backBtn.classList.remove('hidden'); brandIcon.classList.add('hidden'); vt.classList.add('hidden'); const f = state.forms.find(x => x.id === state.activeEntryFormId); t.textContent = f ? f.name : 'Fill Form'; sub.textContent = 'Horizontal Data Entry'; }
         else if (screen === 'designer') {
@@ -2695,7 +2646,13 @@ Date: 24/11/2026
         const container = document.getElementById('custom-reports-container'), emptyEl = document.getElementById('custom-reports-empty');
         if (!state.customReports.length) { emptyEl.classList.remove('hidden'); emptyEl.classList.add('flex'); container.innerHTML = ''; return; }
         emptyEl.classList.add('hidden'); emptyEl.classList.remove('flex');
-        container.innerHTML = state.customReports.map(cr => `<div data-open-cr="${cr.id}" class="bg-white surface-card rounded-2xl border border-slate-200 p-4 shadow-sm hover:border-indigo-400 cursor-pointer flex justify-between items-start"><div class="min-w-0"><h4 class="text-base font-extrabold truncate">${esc(cr.title)}</h4><span class="text-xs text-slate-500">${(cr.pages || []).length || 1} page(s)</span></div><button type="button" data-del-cr="${cr.id}" class="p-1.5 text-slate-400 hover:text-rose-600"><i data-lucide="trash-2" class="w-4 h-4"></i></button></div>`).join('');
+        if (state.viewMode === 'list') {
+          container.className = 'flex flex-col gap-2.5';
+          container.innerHTML = state.customReports.map(cr => `<div data-open-cr="${cr.id}" class="bg-white surface-card rounded-2xl border border-slate-200 px-4 py-3 shadow-sm hover:border-indigo-400 cursor-pointer flex justify-between items-center"><div class="min-w-0"><h4 class="text-base font-extrabold truncate">${esc(cr.title)}</h4><span class="text-xs text-slate-500">${(cr.pages || []).length || 1} page(s)</span></div><button type="button" data-del-cr="${cr.id}" class="p-1.5 text-slate-400 hover:text-rose-600"><i data-lucide="trash-2" class="w-4 h-4"></i></button></div>`).join('');
+        } else {
+          container.className = 'grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3';
+          container.innerHTML = state.customReports.map(cr => `<div data-open-cr="${cr.id}" class="bg-white surface-card rounded-2xl border border-slate-200 p-4 shadow-sm hover:border-indigo-400 cursor-pointer flex justify-between items-start"><div class="min-w-0"><h4 class="text-base font-extrabold truncate">${esc(cr.title)}</h4><span class="text-xs text-slate-500">${(cr.pages || []).length || 1} page(s)</span></div><button type="button" data-del-cr="${cr.id}" class="p-1.5 text-slate-400 hover:text-rose-600"><i data-lucide="trash-2" class="w-4 h-4"></i></button></div>`).join('');
+        }
       },
       openPreviewModal(title, htmlContent, onProceed) {
         document.getElementById('preview-modal-title').textContent = title;
@@ -2711,7 +2668,11 @@ Date: 24/11/2026
      * ============================================================================ */
     const Renderer = {
       getDims() {
-        const d = state.designer, b = (d.paperBase === 'custom' && d.customSize) ? d.customSize : (PAPER_BASES[d.paperBase] || PAPER_BASES['a4']);
+        const d = state.designer;
+        if (d.paperBase === 'custom' && d.customSize) {
+          return { label: d.customSize.label, w: d.customSize.w, h: d.customSize.h, pdfW: d.customSize.pdfW, pdfH: d.customSize.pdfH };
+        }
+        const b = PAPER_BASES[d.paperBase] || PAPER_BASES['a4'];
         return d.orientation === 'landscape' ? { label: `${b.label} Landscape`, w: b.h, h: b.w, pdfW: b.pdfH, pdfH: b.pdfW } : { label: `${b.label} Portrait`, w: b.w, h: b.h, pdfW: b.pdfW, pdfH: b.pdfH };
       },
       getActivePage() {
@@ -4498,7 +4459,9 @@ Date: 24/11/2026
           document.getElementById('btn-open-size-studio')?.addEventListener('click', () => { this.open(); switchTab('custom'); });
           document.getElementById('btn-layout-custom-size')?.addEventListener('click', () => { this.open(); switchTab('custom'); });
           document.getElementById('setup-size-select')?.addEventListener('change', (e) => {
-            document.getElementById('setup-custom-size-row')?.classList.toggle('hidden', e.target.value !== 'custom');
+            const isCustom = e.target.value === 'custom';
+            document.getElementById('setup-custom-size-row')?.classList.toggle('hidden', !isCustom);
+            document.getElementById('setup-orient-wrap')?.classList.toggle('hidden', isCustom);
           });
         }
       };
@@ -4512,15 +4475,15 @@ Date: 24/11/2026
         rdv.addEventListener('gesturestart', (e) => e.preventDefault(), { passive: false });
         rdv.addEventListener('wheel', (e) => { if (e.ctrlKey) e.preventDefault(); }, { passive: false });
       }
-      // Phased splash progress and dismissal
+      // Phased splash progress and dismissal (4.4s clean launch)
       const splashStatus = document.getElementById('splash-status-text');
       const splashScreen = document.getElementById('splash-screen');
       if (splashStatus) {
-        setTimeout(() => { if (splashStatus) splashStatus.textContent = 'Loading Report Templates...'; }, 700);
-        setTimeout(() => { if (splashStatus) splashStatus.textContent = 'Configuring Mobile Canvas...'; }, 1500);
-        setTimeout(() => { if (splashStatus) splashStatus.textContent = 'Workspace Ready!'; }, 2300);
+        setTimeout(() => { if (splashStatus) splashStatus.textContent = 'Loading Report Templates...'; }, 1000);
+        setTimeout(() => { if (splashStatus) splashStatus.textContent = 'Preparing Form & Canvas Studio...'; }, 2200);
+        setTimeout(() => { if (splashStatus) splashStatus.textContent = 'Workspace Ready!'; }, 3500);
       }
-      setTimeout(() => UI.dismissSplash(), 3000);
+      setTimeout(() => UI.dismissSplash(), 4400);
       if (splashScreen) {
         splashScreen.addEventListener('click', () => UI.dismissSplash());
       }
@@ -4534,18 +4497,29 @@ Date: 24/11/2026
       document.getElementById('header-back-btn').addEventListener('click', () => UI.switchScreen('dashboard'));
       document.getElementById('toast-undo-btn').addEventListener('click', () => { if (typeof UI.undoAction === 'function') { UI.undoAction(); UI.undoAction = null; } });
 
-      // Global Backup / Restore
-      document.getElementById('btn-backup-all').addEventListener('click', () => {
+      // Open Native Kotlin SettingsActivity (or Web Settings Modal fallback)
+      const openAppSettings = () => {
+        if (window.AndroidBridge && typeof window.AndroidBridge.openSettings === 'function') {
+          window.AndroidBridge.openSettings();
+        } else {
+          UI.toast('Report Studio Pro • powered By - AmoSchools.com');
+        }
+      };
+      document.getElementById('btn-open-settings')?.addEventListener('click', openAppSettings);
+      document.getElementById('header-brand-icon')?.addEventListener('click', openAppSettings);
+
+      // Global Backup / Restore (optional)
+      document.getElementById('btn-backup-all')?.addEventListener('click', () => {
         const dump = { forms: state.forms, history: state.history, customReports: state.customReports, entryDrafts: Store.entryDrafts };
         const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([JSON.stringify(dump, null, 2)], { type: 'application/json' })); a.download = `crg_full_backup_${todayISO()}.json`; a.click(); UI.toast('Full backup downloaded!');
       });
-      document.getElementById('restore-all-input').addEventListener('change', (e) => {
+      document.getElementById('restore-all-input')?.addEventListener('change', (e) => {
         const f = e.target.files?.[0]; if (!f) return;
         const r = new FileReader(); r.onload = () => { try { const d = JSON.parse(r.result); if (Array.isArray(d.forms)) state.forms = d.forms; if (Array.isArray(d.history)) state.history = d.history; if (Array.isArray(d.customReports)) state.customReports = d.customReports; if (d.entryDrafts) Store.entryDrafts = d.entryDrafts; Store.save(); UI.renderDashboard(); UI.toast('Backup restored!'); } catch (err) { UI.toast('Invalid backup file'); } }; r.readAsText(f); e.target.value = '';
       });
 
       // Dedicated platform layout active (no mode toggle)
-      document.getElementById('btn-dark-mode').addEventListener('click', () => {
+      document.getElementById('btn-dark-mode')?.addEventListener('click', () => {
         document.body.classList.toggle('dark-mode');
         try { localStorage.setItem(Store.DARK_KEY, document.body.classList.contains('dark-mode') ? '1' : '0'); } catch (e) {}
       });
@@ -4579,8 +4553,19 @@ Date: 24/11/2026
         const f = e.target.files?.[0]; if (!f) return;
         const r = new FileReader(); r.onload = () => { try { const fm = JSON.parse(r.result); fm.id = uid(); state.forms.unshift(fm); Store.save(); UI.renderDashboard(); UI.toast('Form imported!'); } catch (err) { UI.toast('Invalid JSON'); } }; r.readAsText(f); e.target.value = '';
       });
-      document.getElementById('btn-grid-view').addEventListener('click', () => { state.viewMode = 'grid'; UI.renderFormsList(); UI.icons(); });
-      document.getElementById('btn-list-view').addEventListener('click', () => { state.viewMode = 'list'; UI.renderFormsList(); UI.icons(); });
+      const syncViewButtons = () => {
+        const isGrid = state.viewMode !== 'list';
+        const act = 'px-2.5 py-1 rounded-lg bg-white text-indigo-600 shadow-sm text-xs font-bold flex items-center gap-1';
+        const inact = 'px-2.5 py-1 rounded-lg text-slate-500 text-xs font-bold flex items-center gap-1';
+        const bg = document.getElementById('btn-grid-view'), bl = document.getElementById('btn-list-view');
+        const sg = document.getElementById('studio-btn-grid-view'), sl = document.getElementById('studio-btn-list-view');
+        if (bg && bl) { bg.className = isGrid ? act : inact; bl.className = !isGrid ? act : inact; }
+        if (sg && sl) { sg.className = isGrid ? act : inact; sl.className = !isGrid ? act : inact; }
+      };
+      document.getElementById('btn-grid-view')?.addEventListener('click', () => { state.viewMode = 'grid'; syncViewButtons(); UI.renderFormsList(); UI.renderCustomReportsList(); UI.icons(); });
+      document.getElementById('btn-list-view')?.addEventListener('click', () => { state.viewMode = 'list'; syncViewButtons(); UI.renderFormsList(); UI.renderCustomReportsList(); UI.icons(); });
+      document.getElementById('studio-btn-grid-view')?.addEventListener('click', () => { state.viewMode = 'grid'; syncViewButtons(); UI.renderFormsList(); UI.renderCustomReportsList(); UI.icons(); });
+      document.getElementById('studio-btn-list-view')?.addEventListener('click', () => { state.viewMode = 'list'; syncViewButtons(); UI.renderFormsList(); UI.renderCustomReportsList(); UI.icons(); });
       document.getElementById('fab-create-form').addEventListener('click', () => {
         if (state.bottomMode === 'form') openBuilder(null);
         else {
@@ -5832,7 +5817,7 @@ Date: 24/11/2026
       document.getElementById('close-preview-modal').addEventListener('click', () => document.getElementById('preview-modal').classList.add('hidden'));
       document.getElementById('preview-close-btn').addEventListener('click', () => document.getElementById('preview-modal').classList.add('hidden'));
       document.getElementById('preview-proceed-btn').addEventListener('click', () => { if (typeof state.previewCallback === 'function') state.previewCallback(); });
-      document.getElementById('btn-shortcuts-help').addEventListener('click', () => document.getElementById('shortcuts-modal').classList.remove('hidden'));
+      document.getElementById('btn-shortcuts-help')?.addEventListener('click', () => document.getElementById('shortcuts-modal').classList.remove('hidden'));
       document.getElementById('close-shortcuts-modal').addEventListener('click', () => document.getElementById('shortcuts-modal').classList.add('hidden'));
 
       document.getElementById('close-context-menu').addEventListener('click', () => document.getElementById('context-menu-modal').classList.add('hidden'));
