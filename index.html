@@ -5,77 +5,73 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Report Studio Pro — Launching...</title>
   <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
-      margin: 0;
-      padding: 0;
-      background: #0f172a;
-      color: #f8fafc;
+      background: #f4f5f8;
+      color: #111827;
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
       display: flex;
-      flex-direction: column;
       align-items: center;
       justify-content: center;
       min-height: 100vh;
+      padding: 24px;
+    }
+    .card {
+      width: 100%;
+      max-width: 400px;
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 16px;
+      padding: 24px 16px;
       text-align: center;
     }
-    .spinner {
-      width: 48px;
-      height: 48px;
-      border: 4px solid #334155;
-      border-top-color: #6366f1;
-      border-radius: 50%;
-      animation: spin 0.8s linear infinite;
-      margin-bottom: 24px;
+    .logo {
+      width: 56px;
+      height: 56px;
+      border-radius: 8px;
+      margin: 0 auto 16px;
+      display: block;
+      object-fit: cover;
+      border: 1px solid #e2e8f0;
     }
-    @keyframes spin {
-      to { transform: rotate(360deg); }
-    }
+    h2 { font-size: 20px; font-weight: 800; color: #111827; }
+    p { margin-top: 4px; color: #64748b; font-size: 13px; }
     .links {
-      margin-top: 32px;
+      margin-top: 24px;
       display: flex;
-      gap: 16px;
-      flex-wrap: wrap;
-      justify-content: center;
+      gap: 10px;
+      flex-direction: column;
     }
     .btn {
-      display: inline-block;
-      padding: 10px 20px;
-      background: #4f46e5;
-      color: white;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 10px 16px;
+      background: #111827;
+      color: #ffffff;
       text-decoration: none;
       border-radius: 8px;
-      font-size: 14px;
+      font-size: 13px;
       font-weight: 600;
-      transition: background 0.2s;
+      transition: background-color 180ms ease-out;
     }
-    .btn:hover {
-      background: #4338ca;
-    }
+    .btn:hover { background: #1f2937; }
     .btn-secondary {
-      background: #334155;
+      background: #f4f5f8;
+      color: #111827;
+      border: 1px solid #e2e8f0;
     }
-    .btn-secondary:hover {
-      background: #475569;
-    }
+    .btn-secondary:hover { background: #e2e8f0; }
   </style>
   <script>
     (function() {
-      // Check URL parameters for explicit override (e.g. ?mode=desktop or ?mode=mobile)
       const params = new URLSearchParams(window.location.search);
       const mode = params.get('mode');
-      if (mode === 'desktop') {
-        window.location.replace('report_studio_desktop.html');
-        return;
-      } else if (mode === 'mobile') {
-        window.location.replace('report_studio_mobile.html');
-        return;
-      }
-
-      // Responsive / User-Agent detection
+      if (mode === 'desktop') { window.location.replace('report_studio_desktop.html'); return; }
+      if (mode === 'mobile') { window.location.replace('report_studio_mobile.html'); return; }
       const isMobileUA = /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(navigator.userAgent);
-      const isSmallScreen = window.innerWidth < 1024;
-
-      if (isMobileUA || isSmallScreen) {
+      if (isMobileUA || window.innerWidth < 1024) {
         window.location.replace('report_studio_mobile.html');
       } else {
         window.location.replace('report_studio_desktop.html');
@@ -84,13 +80,20 @@
   </script>
 </head>
 <body>
-  <div class="spinner"></div>
-  <h2 style="margin: 0 0 8px 0; font-weight: 700;">Loading Report Studio...</h2>
-  <p style="margin: 0; color: #94a3b8; font-size: 14px;">Redirecting based on your device & screen resolution</p>
-
-  <div class="links">
-    <a class="btn" href="report_studio_desktop.html">💻 Desktop Workstation</a>
-    <a class="btn btn-secondary" href="report_studio_mobile.html">📱 Mobile Touch Studio</a>
+  <div class="card">
+    <img src="www/app-logo.png" alt="Report Studio Pro" class="logo" />
+    <h2>Report Studio Pro</h2>
+    <p>Select your workspace</p>
+    <div class="links">
+      <a class="btn" href="report_studio_desktop.html">
+        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="14" x="2" y="3" rx="2"/><line x1="8" x2="16" y1="21" y2="21"/><line x1="12" x2="12" y1="17" y2="21"/></svg>
+        Desktop Workstation
+      </a>
+      <a class="btn btn-secondary" href="report_studio_mobile.html">
+        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect width="14" height="20" x="5" y="2" rx="2" ry="2"/><path d="M12 18h.01"/></svg>
+        Mobile Touch Studio
+      </a>
+    </div>
   </div>
 </body>
 </html>
